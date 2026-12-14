@@ -1299,7 +1299,7 @@
     contact: { fr: 'Merci, votre message est bien parti. Je vous réponds rapidement.', en: 'Thank you, your message has been sent. I’ll reply soon.' },
     err: { fr: 'L’envoi n’a pas fonctionné. Écrivez-moi directement à bonjour@cherifmama.com.', en: 'Sending failed. Please write to me directly at bonjour@cherifmama.com.' }
   };
-  $$('form[data-netlify]').forEach(function(f){
+  $$('#form-letter, #form-contact').forEach(function(f){
     f.addEventListener('submit', function(e){
       e.preventDefault();
       if (!f.checkValidity()){ f.reportValidity(); return; }
