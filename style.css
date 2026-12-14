@@ -311,6 +311,9 @@
     .letter-art path{ stroke-dashoffset:0; }
   }
 
+  /* chiffres alignés (Cormorant affiche sinon « 001 » en chiffres elzéviriens) */
+  h1, h2, h3, .mark, .rn, .pub-name, .hero-teaser em, .expo-row .t, .next-page a{ font-variant-numeric:lining-nums; }
+
   /* ---------- pages ---------- */
   @view-transition { navigation: auto; }
   ::view-transition-old(root){ animation: vt-out .35s var(--ease) both; }
