@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Œuvres — Cherif Mama</title>
+<meta name="description" content="Peintures et sculptures de Cherif Mama : séries Golden Lines et Identity Multiplicity, techniques mixtes, Montréal.">
+<link rel="canonical" href="https://cherifmama.com/oeuvres.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherifmama.com/oeuvres.html">
+<meta property="og:title" content="Œuvres — Cherif Mama">
+<meta property="og:description" content="Peinture et sculpture. Cartographier l’identité diasporique. Montréal.">
+<meta property="og:image" content="https://cherifmama.com/the-twins.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="page" data-page="oeuvres">
+<a class="skip i" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="index.html">Cherif Mama</a>
+    <button class="menu-btn i" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-fr="Menu" data-en="Menu">Menu</button>
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="oeuvres.html" data-page="oeuvres"><span class="rn">I</span><span class="i" data-fr="Œuvres" data-en="Works">Œuvres</span></a></li>
+        <li><a href="expositions.html" data-page="expositions"><span class="rn">II</span><span class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</span></a></li>
+        <li><a href="actualites.html" data-page="actualites"><span class="rn">III</span><span class="i" data-fr="Actualités" data-en="News">Actualités</span></a></li>
+        <li><a href="biographie.html" data-page="biographie"><span class="rn">IV</span><span class="i" data-fr="Biographie" data-en="Biography">Biographie</span></a></li>
+        <li><a href="films.html" data-page="films"><span class="rn">V</span>Films &amp; VR</a></li>
+        <li><a href="publications.html" data-page="publications"><span class="rn">VI</span>Publications</a></li>
+        <li><a href="contact.html" data-page="contact"><span class="rn">VII</span>Contact</a></li>
+        <li><button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language">EN</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="thread" id="thread" aria-hidden="true">
+  <svg viewBox="0 0 28 1000" preserveAspectRatio="none">
+    <path id="thread-path" d="M14 0 C 4 90, 24 170, 14 260 S 4 430, 14 520 S 24 690, 14 780 S 4 920, 14 1000"/>
+  </svg>
+</div>
+
+<main id="contenu">
+  <div class="wrap">
+        <section id="works" aria-labelledby="works-h">
+      <span id="peinture"></span><span id="sculpture"></span>
+      <div class="rv">
+        <div class="sec-head"><span class="rn">I</span><h2 id="works-h" class="i" data-fr="Œuvres" data-en="Works">Œuvres</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+        <p class="page-lede rv i" data-fr="Peintures et sculptures, en techniques mixtes. Touchez une œuvre pour l’agrandir et lire son texte." data-en="Paintings and sculptures in mixed media. Tap a work to enlarge it and read its text.">Peintures et sculptures, en techniques mixtes. Touchez une œuvre pour l’agrandir et lire son texte.</p>
+      <div class="top-row rv">
+      <div class="filters" role="group" aria-label="Filtrer les œuvres">
+        <button type="button" data-filter="all" aria-pressed="true" class="i" data-fr="Tout" data-en="All">Tout</button>
+        <button type="button" data-filter="golden-lines" aria-pressed="false">Golden Lines</button>
+        <button type="button" data-filter="identity-multiplicity" aria-pressed="false">Identity Multiplicity</button>
+        <button type="button" data-filter="autres" aria-pressed="false" class="i" data-fr="Autres œuvres" data-en="Other works">Autres œuvres</button>
+        <button type="button" data-filter="sculpture" aria-pressed="false">Sculpture</button>
+      </div>
+      <div class="views" role="group" aria-label="Mode d’affichage">
+        <button type="button" data-view="show" aria-pressed="true" class="i" data-fr="Diaporama" data-en="Slideshow">Diaporama</button>
+        <button type="button" data-view="grid" aria-pressed="false" class="i" data-fr="Grille" data-en="Grid">Grille</button>
+      </div>
+      </div>
+      <div class="show rv" id="show" role="region" aria-roledescription="carousel" aria-label="Diaporama des œuvres">
+        <button class="show-stage" id="show-stage" type="button" aria-label="Agrandir l’œuvre"><img alt=""><img alt=""></button>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="show-bar">
+          <div class="show-cap" id="show-cap"></div>
+          <div class="show-ctl">
+            <button type="button" id="show-prev" class="i" data-fr="Précédente" data-en="Previous">Précédente</button>
+            <button type="button" id="show-next" class="i" data-fr="Suivante" data-en="Next">Suivante</button>
+            <button type="button" id="show-pause" aria-pressed="false">Pause</button>
+            <span class="show-count" id="show-count"></span>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="grid" hidden>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="sans-titre-1.jpg" aria-label="Sans titre 1">
+          <img src="sans-titre-1.jpg" data-th="th-sans-titre-1.jpg" alt="Sans titre 1" width="1098" height="1433" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre 1</em></p>
+        </figcaption>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="sans-titre-2.jpg" aria-label="Sans titre 2">
+          <img src="sans-titre-2.jpg" data-th="th-sans-titre-2.jpg" alt="Sans titre 2" width="1075" height="1463" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre 2</em></p>
+        </figcaption>
+      </figure>
+      <figure class="work" data-series="autres">
+        <a class="work-img" href="sans-titre-3.jpg" aria-label="Sans titre 3">
+          <img src="sans-titre-3.jpg" data-th="th-sans-titre-3.jpg" alt="Sans titre 3" width="544" height="677" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre 3</em></p>
+        </figcaption>
+      </figure>
+      <figure class="work" data-series="autres">
+        <a class="work-img" href="sans-titre-4.jpg" aria-label="Sans titre 4">
+          <img src="sans-titre-4.jpg" data-th="th-sans-titre-4.jpg" alt="Sans titre 4" width="1411" height="1114" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre 4</em></p>
+        </figcaption>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="sans-titre-5.jpg" aria-label="Sans titre 5">
+          <img src="sans-titre-5.jpg" data-th="th-sans-titre-5.jpg" alt="Sans titre 5" width="1010" height="1256" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre 5</em></p>
+        </figcaption>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="traversee-interieure.jpg" aria-label="Traversée intérieure">
+          <img src="traversee-interieure.jpg" data-th="th-traversee-interieure.jpg" alt="Traversée intérieure, 2024 — Technique mixte sur toile" width="544" height="728" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Traversée intérieure</em>, 2024</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Dans Traversée intérieure, l&#x27;artiste explore les différentes couches qui composent notre identité et invite à un voyage vers l&#x27;intérieur de soi.</p><p class="i">Les masques représentent les identités que nous portons au fil de notre existence : celles que nous construisons, celles que nous héritons, mais aussi celles que le regard des autres nous impose. Derrière ces différentes apparences, l&#x27;œil symbolise la conscience, ce regard intérieur qui demeure et questionne qui nous sommes réellement.</p><p class="i">L&#x27;escalier devient alors le symbole de cette traversée : un chemin qui nous pousse à aller au-delà des apparences, à franchir nos propres couches et à nous confronter à notre multiplicité. Au bout, la lumière n&#x27;apporte pas une réponse définitive, mais ouvre la possibilité d&#x27;une meilleure compréhension de soi.</p><p class="i">Les lignes dorées relient l&#x27;ensemble de ces fragments, rappelant que nos différentes identités ne s&#x27;opposent pas nécessairement : elles coexistent et participent toutes à ce que nous sommes.</p><p class="i">Parce que le vrai voyage commence en nous.</p></div>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="what-connect-us.jpg" aria-label="What connect us">
+          <img src="what-connect-us.jpg" data-th="th-what-connect-us.jpg" alt="What connect us, 2024 — Technique mixte sur toile" width="700" height="514" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>What connect us</em>, 2024</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">What Connects Us met en scène deux êtres, deux réalités, deux façons d&#x27;exister. Ils peuvent être différents, parfois même opposés, mais quelque chose continue de les relier.</p><p class="i">La ligne dorée matérialise ce lien. Elle ne cherche pas à effacer les différences ni à faire des deux êtres une seule identité. Elle affirme au contraire qu&#x27;une relation peut exister sans que l&#x27;un ait à devenir l&#x27;autre.</p><p class="i">L&#x27;œuvre parle ainsi d&#x27;acceptation : je te vois dans ta différence, je reconnais ce qui nous sépare, et pourtant je choisis ce qui nous relie.</p></div>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="sans-titre.jpg" aria-label="Sans titre">
+          <img src="sans-titre.jpg" data-th="th-sans-titre.jpg" alt="Sans titre, 2024 — Technique mixte sur toile" width="537" height="719" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Sans titre</em>, 2024</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="24 × 36 po" data-en="24 × 36 in">24 × 36 po</p>
+        </figcaption>
+        
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="the-lady-and-her-multiplicities.jpg" aria-label="The Lady and her Multiplicities">
+          <img src="the-lady-and-her-multiplicities.jpg" data-th="th-the-lady-and-her-multiplicities.jpg" alt="The Lady and her Multiplicities, 2025 — Technique mixte sur toile" width="657" height="845" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>The Lady and her Multiplicities</em>, 2025</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Dans The Lady and Her Multiplicities, l&#x27;artiste explore la multiplicité de l&#x27;identité à travers une figure féminine qui semble exister sous plusieurs formes à la fois.</p><p class="i">Les visages, les regards et les fragments de corps se superposent et se confondent, révélant les différentes versions d&#x27;une même personne : celle que l&#x27;on montre, celle que les autres perçoivent, celle que l&#x27;on a été et celle que l&#x27;on devient.</p><p class="i">Plutôt que de chercher à définir une identité unique, l&#x27;œuvre invite à accepter la coexistence de ces différentes facettes. Les lignes dorées traversent et relient les fragments, créant un fil entre ces multiples présences.</p><p class="i">Une seule personne peut contenir plusieurs identités, plusieurs histoires, plusieurs façons d&#x27;être au monde.</p></div>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="golden-lines-i.jpg" aria-label="Golden Lines I">
+          <img src="golden-lines-i.jpg" data-th="th-golden-lines-i.jpg" alt="Golden Lines I, 2024 — Technique mixte sur toile" width="624" height="832" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Golden Lines I</em>, 2024</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i" data-fr="Représentation abstraite du concept de lignes dorées." data-en="Abstract representation of the golden lines concept.">Représentation abstraite du concept de lignes dorées.</p></div>
+      </figure>
+      <figure class="work" data-series="golden-lines">
+        <a class="work-img" href="golden-lines-ii.jpg" aria-label="Golden Lines II">
+          <img src="golden-lines-ii.jpg" data-th="th-golden-lines-ii.jpg" alt="Golden Lines II, 2024 — Technique mixte sur toile" width="539" height="718" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Golden Lines II</em>, 2024</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i" data-fr="Représentation abstraite du concept de lignes dorées." data-en="Abstract representation of the golden lines concept.">Représentation abstraite du concept de lignes dorées.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="it-is-me.jpg" aria-label="It is Me">
+          <img src="it-is-me.jpg" data-th="th-it-is-me.jpg" alt="It is Me, 2026 — Acrylique et huile sur toile" width="510" height="679" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>It is Me</em>, 2026</p>
+          <p class="cap-line i" data-fr="Acrylique et huile sur toile" data-en="Acrylic and oil on canvas">Acrylique et huile sur toile</p><p class="cap-line i" data-fr="30 × 40 po" data-en="30 × 40 in">30 × 40 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">It Is Me explore la multiplicité de l&#x27;identité et la manière dont plusieurs versions de soi peuvent coexister au sein d&#x27;un même individu.</p><p class="i">Les visages se superposent, se fragmentent et se confondent jusqu&#x27;à former une seule présence. Chaque regard semble appartenir à une identité différente, comme autant de facettes, de souvenirs et d&#x27;expériences qui participent à la construction de soi.</p><p class="i">À travers cette accumulation de visages, l&#x27;artiste questionne l&#x27;idée d&#x27;une identité unique et figée. L&#x27;œuvre invite à parcourir les différentes couches qui nous composent et à se demander : parmi toutes ces versions de moi, laquelle est véritablement moi ?</p><p class="i">It Is Me ne cherche pas nécessairement une réponse. Elle suggère plutôt que l&#x27;identité se trouve peut-être justement dans cette multiplicité : je suis chacun de ces fragments, et leur coexistence forme ce que je suis.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="toi-moi-ou-nous.jpg" aria-label="Toi, Moi ou Nous">
+          <img src="toi-moi-ou-nous.jpg" data-th="th-toi-moi-ou-nous.jpg" alt="Toi, Moi ou Nous, 2025 — Acrylique et huile sur toile" width="533" height="795" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Toi, Moi ou Nous</em>, 2025</p>
+          <p class="cap-line i" data-fr="Acrylique et huile sur toile" data-en="Acrylic and oil on canvas">Acrylique et huile sur toile</p><p class="cap-line i" data-fr="24 × 36 po" data-en="24 × 36 in">24 × 36 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Toi, moi, nous explore l&#x27;identité à travers la rencontre avec l&#x27;autre.</p><p class="i">Deux présences semblent habiter un même visage. Elles se superposent, se traversent et se transforment mutuellement, brouillant progressivement la frontière entre ce qui appartient à soi et ce qui vient de l&#x27;autre.</p><p class="i">L&#x27;artiste interroge ainsi la manière dont notre identité se construit aussi dans nos relations, nos héritages et les personnes qui traversent notre existence. Une partie de l&#x27;autre demeure en nous, tout comme une partie de nous existe dans le regard de l&#x27;autre.</p><p class="i">L&#x27;œuvre invite alors à questionner cette frontière : où finit le « toi », où commence le « moi », et à quel moment devenons-nous « nous » ?</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="identity-multiplicity-blue-painting.jpg" aria-label="Identity multiplicity Blue Painting">
+          <img src="identity-multiplicity-blue-painting.jpg" data-th="th-identity-multiplicity-blue-painting.jpg" alt="Identity multiplicity Blue Painting, 2026 — Acrylique et huile sur toile" width="425" height="603" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Identity multiplicity Blue Painting</em>, 2026</p>
+          <p class="cap-line i" data-fr="Acrylique et huile sur toile" data-en="Acrylic and oil on canvas">Acrylique et huile sur toile</p><p class="cap-line i" data-fr="30 × 40 po" data-en="30 × 40 in">30 × 40 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Dans cette œuvre, l&#x27;artiste explore le chemin que l&#x27;on emprunte à travers nos différentes identités pour se découvrir.</p><p class="i">Les visages se superposent, se croisent et émergent de la matière comme autant de facettes d&#x27;un même être. Ils évoquent les identités dont nous héritons, celles que nous construisons et celles que nous découvrons au fil de notre existence.</p><p class="i">À travers ces multiples visages se déploie ONA — le chemin, un langage graphique créé par l&#x27;artiste. Il traverse la composition comme une trajectoire intérieure, symbolisant le parcours que chacun entreprend à travers les différentes couches de son identité pour mieux se comprendre.</p><p class="i">L&#x27;œuvre invite ainsi à considérer l&#x27;identité non comme quelque chose de fixe, mais comme un chemin de découverte de soi, où chaque fragment, chaque expérience et chaque identité participe à la compréhension de qui nous sommes.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="identity-multiplicity-red-painting.jpg" aria-label="Identity multiplicity Red Painting">
+          <img src="identity-multiplicity-red-painting.jpg" data-th="th-identity-multiplicity-red-painting.jpg" alt="Identity multiplicity Red Painting, 2026 — Acrylique et huile sur toile" width="478" height="658" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Identity multiplicity Red Painting</em>, 2026</p>
+          <p class="cap-line i" data-fr="Acrylique et huile sur toile" data-en="Acrylic and oil on canvas">Acrylique et huile sur toile</p><p class="cap-line i" data-fr="30 × 40 po" data-en="30 × 40 in">30 × 40 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Dans cette œuvre, l&#x27;artiste explore le chemin que l&#x27;on emprunte à travers nos différentes identités pour se découvrir.</p><p class="i">Les visages se superposent, se croisent et émergent de la matière comme autant de facettes d&#x27;un même être. Ils évoquent les identités dont nous héritons, celles que nous construisons et celles que nous découvrons au fil de notre existence.</p><p class="i">À travers ces multiples visages se déploie ONA — le chemin, un langage graphique créé par l&#x27;artiste. Il traverse la composition comme une trajectoire intérieure, symbolisant le parcours que chacun entreprend à travers les différentes couches de son identité pour mieux se comprendre.</p><p class="i">L&#x27;œuvre invite ainsi à considérer l&#x27;identité non comme quelque chose de fixe, mais comme un chemin de découverte de soi, où chaque fragment, chaque expérience et chaque identité participe à la compréhension de qui nous sommes.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="identity-multiplicity-bronze-effect.jpg" aria-label="Identity multiplicity Bronze effect">
+          <img src="identity-multiplicity-bronze-effect.jpg" data-th="th-identity-multiplicity-bronze-effect.jpg" alt="Identity multiplicity Bronze effect, 2026 — Technique mixte sur toile" width="571" height="763" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Identity multiplicity Bronze effect</em>, 2026</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="30 × 40 po" data-en="30 × 40 in">30 × 40 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Dans cette œuvre, l&#x27;artiste explore le chemin que l&#x27;on emprunte à travers nos différentes identités pour se découvrir.</p><p class="i">Les visages se superposent, se croisent et émergent de la matière comme autant de facettes d&#x27;un même être. Ils évoquent les identités dont nous héritons, celles que nous construisons et celles que nous découvrons au fil de notre existence.</p><p class="i">À travers ces multiples visages se déploie ONA — le chemin, un langage graphique créé par l&#x27;artiste. Il traverse la composition comme une trajectoire intérieure, symbolisant le parcours que chacun entreprend à travers les différentes couches de son identité pour mieux se comprendre.</p><p class="i">L&#x27;œuvre invite ainsi à considérer l&#x27;identité non comme quelque chose de fixe, mais comme un chemin de découverte de soi, où chaque fragment, chaque expérience et chaque identité participe à la compréhension de qui nous sommes.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="the-twins.jpg" aria-label="The Twins">
+          <img src="the-twins.jpg" data-th="th-the-twins.jpg" alt="The Twins, 2026 — Technique mixte sur toile, cadre antique" width="1276" height="1629" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>The Twins</em>, 2026</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile, cadre antique" data-en="Mixed media on canvas, antique frame">Technique mixte sur toile, cadre antique</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Les Twins s&#x27;inscrit dans la série Identity Multiplicity, qui explore les différentes identités coexistantes en chacun de nous. À travers la figure des jumeaux, l&#x27;artiste met en scène deux êtres issus d&#x27;une même origine, mais façonnés par des expériences et des trajectoires distinctes. Le cauri, placé comme un lien entre eux, symbolise la mémoire, l&#x27;héritage et la transmission. Les jumeaux deviennent ainsi le reflet d&#x27;une identité plurielle : semblable et différente, intime et héritée, unique et multiple à la fois.</p></div>
+      </figure>
+      <figure class="work" data-series="identity-multiplicity">
+        <a class="work-img" href="the-twins-2.jpg" aria-label="The Twins 2">
+          <img src="the-twins-2.jpg" data-th="th-the-twins-2.jpg" alt="The Twins 2, 2026 — Technique mixte sur toile, cadre antique" width="1470" height="1070" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>The Twins 2</em>, 2026</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile, cadre antique" data-en="Mixed media on canvas, antique frame">Technique mixte sur toile, cadre antique</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">Les Twins s&#x27;inscrit dans la série Identity Multiplicity, qui explore les différentes identités coexistantes en chacun de nous. À travers la figure des jumeaux, l&#x27;artiste met en scène deux êtres issus d&#x27;une même origine, mais façonnés par des expériences et des trajectoires distinctes. Le cauri, placé comme un lien entre eux, symbolise la mémoire, l&#x27;héritage et la transmission. Les jumeaux deviennent ainsi le reflet d&#x27;une identité plurielle : semblable et différente, intime et héritée, unique et multiple à la fois.</p></div>
+      </figure>
+      <figure class="work" data-series="autres">
+        <a class="work-img" href="retour.jpg" aria-label="Retour">
+          <img src="retour.jpg" data-th="th-retour.jpg" alt="Retour — Œuvre installation, technique mixte" width="1800" height="1310" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Retour</em></p>
+          <p class="cap-line i" data-fr="Œuvre installation, technique mixte" data-en="Installation piece, mixed media">Œuvre installation, technique mixte</p>
+        </figcaption>
+        <div class="desc" hidden><p class="i">RETOUR explore la nécessité de revenir vers ses origines pour mieux comprendre ce que l&#x27;on devient. Au centre, le Cahier d&#x27;un retour au pays natal d&#x27;Aimé Césaire transforme l&#x27;œuvre en un espace de mémoire, de lecture et de transmission. Les yeux observent, cherchent et témoignent, tandis que la corde évoque les liens invisibles qui nous rattachent à notre histoire. Ici, le retour n&#x27;est pas un recul : c&#x27;est une reconquête de soi. Car même fragmentée, déplacée ou enfouie, une culture ne disparaît jamais.</p></div>
+      </figure>
+      <figure class="work" data-series="autres">
+        <a class="work-img" href="cahier-d-un-retour-au-pays-natal.jpg" aria-label="Cahier d&#x27;un retour au pays natal">
+          <img src="cahier-d-un-retour-au-pays-natal.jpg" data-th="th-cahier-d-un-retour-au-pays-natal.jpg" alt="Cahier d&#x27;un retour au pays natal, 2026 — Technique mixte sur toile" width="1362" height="1800" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Cahier d&#x27;un retour au pays natal</em>, 2026</p>
+          <p class="cap-line i" data-fr="Technique mixte sur toile" data-en="Mixed media on canvas">Technique mixte sur toile</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+        </figcaption>
+        
+      </figure>
+      <figure class="work" data-series="sculpture">
+        <a class="work-img" href="identity-multiplicity-sculpture.jpg" aria-label="Identity Multiplicity Sculpture">
+          <img src="identity-multiplicity-sculpture.jpg" data-th="th-identity-multiplicity-sculpture.jpg" alt="Identity Multiplicity Sculpture, 2026 — Sculpture, effet bronze" width="636" height="900" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Identity Multiplicity Sculpture</em>, 2026</p>
+          <p class="cap-line i" data-fr="Sculpture, effet bronze" data-en="Sculpture, bronze effect">Sculpture, effet bronze</p>
+        </figcaption>
+        
+      </figure>
+      <figure class="work" data-series="sculpture">
+        <a class="work-img" href="vestiges-identitaires-1.jpg" aria-label="Vestiges identitaires 1">
+          <img src="vestiges-identitaires-1.jpg" data-th="th-vestiges-identitaires-1.jpg" alt="Vestiges identitaires 1, 2026 — Sculpture, technique mixte" width="1168" height="1800" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Vestiges identitaires 1</em>, 2026</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
+        </figcaption>
+        
+      </figure>
+      <figure class="work" data-series="sculpture">
+        <a class="work-img" href="vestiges-identitaires-2.jpg" aria-label="Vestiges identitaires 2">
+          <img src="vestiges-identitaires-2.jpg" data-th="th-vestiges-identitaires-2.jpg" alt="Vestiges identitaires 2, 2026 — Sculpture, technique mixte" width="941" height="1672" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Vestiges identitaires 2</em>, 2026</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
+        </figcaption>
+        
+      </figure>
+      <figure class="work" data-series="sculpture">
+        <a class="work-img" href="vestiges-identitaires-3.jpg" aria-label="Vestiges identitaires 3">
+          <img src="vestiges-identitaires-3.jpg" data-th="th-vestiges-identitaires-3.jpg" alt="Vestiges identitaires 3, 2026 — Sculpture, technique mixte" width="1006" height="1564" loading="lazy">
+        </a>
+        <figcaption>
+          <p class="cap-title"><em>Vestiges identitaires 3</em>, 2026</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
+        </figcaption>
+        
+      </figure>
+      </div>    </section>
+      <div class="next-page rv"><a href="expositions.html"><span><small class="i" data-fr="Page suivante" data-en="Next page">Page suivante</small><span class="rn">II</span> <span class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</span></span><span class="arrow">→</span></a></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Cherif Mama</span>
+    <nav aria-label="Liens de pied de page">
+      <a href="contact.html#newsletter" class="i" data-fr="Infolettre" data-en="Newsletter">Infolettre</a>
+      <a href="confidentialite.html" class="i" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a>
+      <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- visionneuse -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visionneuse d’œuvre" aria-hidden="true">
+  <button class="lb-close i" type="button" id="lb-close" data-fr="Fermer ×" data-en="Close ×">Fermer ×</button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-side">
+    <div id="lb-text"></div>
+    <div class="lb-nav">
+      <button type="button" id="lb-prev" class="i" data-fr="Précédente" data-en="Previous">Précédente</button>
+      <button type="button" id="lb-next" class="i" data-fr="Suivante" data-en="Next">Suivante</button>
+      <span class="lb-count" id="lb-count" aria-live="polite"></span>
+    </div>
+  </div>
+
+<script src="site.js"></script>
+</body>
+</html>

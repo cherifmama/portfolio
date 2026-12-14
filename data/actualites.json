@@ -12,7 +12,7 @@
         "en": "Exhibitions, openings and new works: sign up to receive one letter a month, at most."
       },
       "image": "atelier-cherif-mama.jpg",
-      "lien": "#newsletter",
+      "lien": "contact.html#newsletter",
       "lien_texte": {
         "fr": "S’inscrire",
         "en": "Subscribe"
@@ -28,8 +28,8 @@
         "fr": "Merci à toutes celles et à tous ceux qui sont venus vendredi soir. Vos regards et vos questions nourrissent la suite du travail.",
         "en": "Thank you to everyone who came on Friday evening. Your eyes and your questions feed the work ahead."
       },
-      "image": "golden-lines-i.jpg",
-      "lien": "#exhibitions",
+      "image": "coexistence-001.jpg",
+      "lien": "expositions.html",
       "lien_texte": {
         "fr": "Voir les expositions",
         "en": "See the exhibitions"

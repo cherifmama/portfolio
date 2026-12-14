@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact — Cherif Mama</title>
+<meta name="description" content="Contacter Cherif Mama pour une acquisition, une exposition ou une collaboration, et s’inscrire à son infolettre.">
+<link rel="canonical" href="https://cherifmama.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cherifmama.com/contact.html">
+<meta property="og:title" content="Contact — Cherif Mama">
+<meta property="og:description" content="Peinture et sculpture. Cartographier l’identité diasporique. Montréal.">
+<meta property="og:image" content="https://cherifmama.com/the-twins.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body class="page" data-page="contact">
+<a class="skip i" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="index.html">Cherif Mama</a>
+    <button class="menu-btn i" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-fr="Menu" data-en="Menu">Menu</button>
+    <nav id="main-nav" aria-label="Navigation principale">
+      <ul>
+        <li><a href="oeuvres.html" data-page="oeuvres"><span class="rn">I</span><span class="i" data-fr="Œuvres" data-en="Works">Œuvres</span></a></li>
+        <li><a href="expositions.html" data-page="expositions"><span class="rn">II</span><span class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</span></a></li>
+        <li><a href="actualites.html" data-page="actualites"><span class="rn">III</span><span class="i" data-fr="Actualités" data-en="News">Actualités</span></a></li>
+        <li><a href="biographie.html" data-page="biographie"><span class="rn">IV</span><span class="i" data-fr="Biographie" data-en="Biography">Biographie</span></a></li>
+        <li><a href="films.html" data-page="films"><span class="rn">V</span>Films &amp; VR</a></li>
+        <li><a href="publications.html" data-page="publications"><span class="rn">VI</span>Publications</a></li>
+        <li><a href="contact.html" data-page="contact"><span class="rn">VII</span>Contact</a></li>
+        <li><button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language">EN</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="thread" id="thread" aria-hidden="true">
+  <svg viewBox="0 0 28 1000" preserveAspectRatio="none">
+    <path id="thread-path" d="M14 0 C 4 90, 24 170, 14 260 S 4 430, 14 520 S 24 690, 14 780 S 4 920, 14 1000"/>
+  </svg>
+</div>
+
+<main id="contenu">
+  <div class="wrap">
+        <section id="contact" aria-labelledby="contact-h">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">VII</span><h2 id="contact-h">Contact</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="contact">
+        <div class="contact-info rv">
+          <p class="i" data-fr="Pour une acquisition, une exposition, une collaboration ou une visite d’atelier :" data-en="For acquisitions, exhibitions, collaborations or studio visits:" style="font-size:1rem;color:var(--muted);margin-bottom:.8rem;line-height:1.6">Pour une acquisition, une exposition, une collaboration ou une visite d’atelier :</p>
+          <p><a href="mailto:bonjour@cherifmama.com">bonjour@cherifmama.com</a><br>
+          <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram — @clmart90</a><br>
+          <span style="color:var(--muted)">Montréal, Canada</span></p>
+        </div>
+        <form name="contact" id="form-contact" class="rv" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+          <div class="row">
+            <label class="field"><span class="i" data-fr="Nom" data-en="Name">Nom</span><input name="nom" autocomplete="name" required></label>
+            <label class="field"><span class="i" data-fr="Courriel" data-en="Email">Courriel</span><input type="email" name="courriel" autocomplete="email" required></label>
+          </div>
+          <label class="field"><span class="i" data-fr="Message" data-en="Message">Message</span><textarea name="message" required></textarea></label>
+          <button class="btn i" type="submit" data-fr="Envoyer" data-en="Send">Envoyer</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+    <section class="letter" id="newsletter" aria-labelledby="letter-h">
+    <svg class="letter-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 430 C 180 380, 260 250, 420 270 S 640 420, 780 330 S 980 90, 1160 160 S 1380 300, 1470 220"/>
+      <path d="M420 270 C 470 190, 560 150, 610 70"/>
+      <path d="M780 330 C 830 400, 900 440, 980 470"/>
+      <path d="M1160 160 C 1190 100, 1250 70, 1320 40"/>
+    </svg>
+    <div class="wrap letter-in">
+      <div>
+        <span class="rn">✦</span>
+        <h2 id="letter-h" class="i" data-fr="L’infolettre" data-en="The newsletter">L’infolettre</h2>
+        <p class="lede i" data-fr="Expositions, vernissages et nouvelles œuvres : une lettre par mois, au plus. Désabonnement en un clic." data-en="Exhibitions, openings and new works: one letter a month, at most. Unsubscribe in one click.">Expositions, vernissages et nouvelles œuvres : une lettre par mois, au plus. Désabonnement en un clic.</p>
+      </div>
+      <form name="infolettre" id="form-letter" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web">
+        <input type="hidden" name="form-name" value="infolettre">
+        <input type="hidden" name="langue" value="fr">
+        <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row">
+          <label class="field"><span class="i" data-fr="Prénom" data-en="First name">Prénom</span><input name="prenom" autocomplete="given-name" required></label>
+          <label class="field"><span class="i" data-fr="Nom" data-en="Last name">Nom</span><input name="nom" autocomplete="family-name"></label>
+        </div>
+        <label class="field"><span class="i" data-fr="Courriel" data-en="Email">Courriel</span><input type="email" name="courriel" autocomplete="email" required></label>
+        <label class="consent"><input type="checkbox" name="consentement" value="oui" required><span class="i" data-html data-fr="J’accepte de recevoir l’infolettre de Cherif Mama. Je peux me désabonner à tout moment. <a href=&quot;/confidentialite.html&quot;>Politique de confidentialité</a>" data-en="I agree to receive Cherif Mama’s newsletter. I can unsubscribe at any time. <a href=&quot;/confidentialite.html&quot;>Privacy policy</a>">J’accepte de recevoir l’infolettre de Cherif Mama. Je peux me désabonner à tout moment. <a href="/confidentialite.html">Politique de confidentialité</a></span></label>
+        <button class="btn i" type="submit" data-fr="S’inscrire" data-en="Subscribe">S’inscrire</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Cherif Mama</span>
+    <nav aria-label="Liens de pied de page">
+      <a href="contact.html#newsletter" class="i" data-fr="Infolettre" data-en="Newsletter">Infolettre</a>
+      <a href="confidentialite.html" class="i" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a>
+      <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
