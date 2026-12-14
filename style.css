@@ -358,4 +358,5 @@
   .expo:nth-child(even){ grid-template-columns:minmax(0,1fr) minmax(0,.85fr); }
   .expo-img{ aspect-ratio:4/5; }
   .expo-meta .hrs{ display:block; }
+  .hero-art img{ filter:drop-shadow(0 18px 40px rgba(0,0,0,.45)); }
   .note-img img{ object-position:center top; }
