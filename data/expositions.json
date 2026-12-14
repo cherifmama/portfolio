@@ -1,0 +1,52 @@
+{
+  "_aide": "Liste des expositions. Une exposition est « en cours » tant que sa date de fin n'est pas passée. Sans date de fin, elle reste « en cours » 60 jours après son début. Champs : titre, type (fr/en), lieu, ville (fr/en), debut et fin (AAAA-MM-JJ) ou annee, image (fichier du site), lien (facultatif), texte (fr/en, facultatif).",
+  "expositions": [
+    {
+      "titre": "Coexistence 001",
+      "type": {
+        "fr": "Exposition",
+        "en": "Exhibition"
+      },
+      "lieu": "360, rue Notre-Dame Ouest",
+      "ville": {
+        "fr": "Montréal",
+        "en": "Montreal"
+      },
+      "debut": "2026-12-11",
+      "fin": "2026-12-11",
+      "image": "golden-lines-i.jpg",
+      "texte": {
+        "fr": "Un soir pour faire dialoguer les œuvres : les fragments d’une identité, ce qui les relie, et les cassures que l’on choisit de recouvrir d’or plutôt que de les cacher.",
+        "en": "One evening for the works to speak to each other: the fragments of an identity, what links them, and the breaks we choose to cover with gold rather than hide."
+      }
+    },
+    {
+      "titre": "Coexistence",
+      "type": {
+        "fr": "Exposition solo",
+        "en": "Solo exhibition"
+      },
+      "lieu": "",
+      "ville": {
+        "fr": "Montréal",
+        "en": "Montreal"
+      },
+      "annee": 2025,
+      "image": "what-connect-us.jpg"
+    },
+    {
+      "titre": "Miami Set 001",
+      "type": {
+        "fr": "Exposition collective",
+        "en": "Group exhibition"
+      },
+      "lieu": "",
+      "ville": {
+        "fr": "Miami",
+        "en": "Miami"
+      },
+      "annee": 2025,
+      "image": "the-lady-and-her-multiplicities.jpg"
+    }
+  ]
+}

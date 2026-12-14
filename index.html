@@ -2,26 +2,34 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cherif Mama — Artiste visuel</title>
-<meta name="description" content="Cherif Mama, artiste visuel basé à Montréal. Peinture, sculpture et technologies émergentes : identité, mémoire, migration et coexistence.">
+<meta name="description" content="Cherif Mama, artiste visuel basé à Montréal. Il cartographie l’identité diasporique en peinture et en sculpture : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient.">
+<link rel="canonical" href="https://cherifmama.com/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cherifmama.com/">
 <meta property="og:title" content="Cherif Mama — Artiste visuel">
-<meta property="og:description" content="Peinture, sculpture et technologies émergentes. Montréal.">
-<meta property="og:image" content="https://cherifmama.netlify.app/the-twins.jpg">
+<meta property="og:description" content="Peinture et sculpture. Cartographier l’identité diasporique. Montréal.">
+<meta property="og:image" content="https://cherifmama.com/the-twins.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0c0b09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#ffffff;
     --ink:#000000;
+    --night:#0c0b09;
     --muted:#6b6b6b;
     --rule:#dcdcdc;
     --gold:#b08d3c;
+    --gold-hi:#d9b968;
     --pad:clamp(1.25rem, 4vw, 3.5rem);
     --sans:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; scroll-padding-top:4.5rem; }
@@ -31,50 +39,100 @@
   }
   a{ color:inherit; }
   img{ display:block; max-width:100%; }
-  button{ font:inherit; color:inherit; }
+  button, input, textarea{ font:inherit; color:inherit; }
   :focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
   .wrap{ max-width:1440px; margin:0 auto; padding:0 var(--pad); }
   .skip{ position:absolute; left:-999px; top:0; background:#fff; padding:.6rem 1rem; z-index:100; }
   .skip:focus{ left:0; }
+  .rn{ font-family:var(--serif); color:var(--gold); font-style:normal; letter-spacing:.04em; }
 
   /* ---------- barre de navigation ---------- */
-  .bar{ position:sticky; top:0; z-index:20; background:rgba(255,255,255,.97); border-bottom:1px solid transparent; transition:border-color .25s; }
-  .bar.scrolled{ border-bottom-color:var(--rule); }
-  .bar-in{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; min-height:3.5rem; }
-  .mark{ font-weight:500; font-size:.95rem; text-decoration:none; opacity:0; transition:opacity .25s; white-space:nowrap; }
-  .bar.scrolled .mark{ opacity:1; }
-  .bar nav ul{ display:flex; align-items:center; gap:1.6rem; list-style:none; }
-  .bar nav a{ font-size:.92rem; text-decoration:none; color:var(--muted); white-space:nowrap; }
-  .bar nav a:hover{ color:var(--ink); }
-  .lang{ background:none; border:1px solid var(--rule); padding:.15rem .6rem; font-size:.82rem; cursor:pointer; }
-  .lang:hover{ border-color:var(--ink); }
-  @media (max-width:760px){
-    .mark{ display:none; }
-    .bar-in{ padding-top:.55rem; padding-bottom:.55rem; }
-    .bar nav ul{ flex-wrap:wrap; gap:.35rem 1.1rem; }
+  .bar{ position:fixed; top:0; left:0; right:0; z-index:30; color:#fff; background:transparent; border-bottom:1px solid transparent; transition:background .45s var(--ease), color .45s var(--ease), border-color .45s; }
+  .bar.solid{ background:rgba(255,255,255,.96); color:var(--ink); border-bottom-color:var(--rule); -webkit-backdrop-filter:saturate(1.4) blur(10px); backdrop-filter:saturate(1.4) blur(10px); }
+  .bar-in{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; min-height:3.75rem; }
+  .mark{ font-family:var(--serif); font-size:1.35rem; letter-spacing:.06em; text-decoration:none; white-space:nowrap; opacity:0; transform:translateY(-4px); transition:opacity .4s, transform .4s var(--ease); }
+  .bar.solid .mark{ opacity:1; transform:none; }
+  .bar nav ul{ display:flex; align-items:center; gap:1.35rem; list-style:none; }
+  .bar nav a{ font-size:.9rem; text-decoration:none; white-space:nowrap; opacity:.82; transition:opacity .2s; position:relative; }
+  .bar nav a:hover, .bar nav a.here{ opacity:1; }
+  .bar nav a .rn{ margin-right:.35rem; font-size:1rem; }
+  .bar nav a::after{ content:""; position:absolute; left:0; right:0; bottom:-.3rem; height:1px; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease); }
+  .bar nav a:hover::after, .bar nav a.here::after{ transform:scaleX(1); }
+  .lang{ background:none; border:1px solid currentColor; padding:.12rem .55rem; font-size:.8rem; cursor:pointer; opacity:.85; }
+  .lang:hover{ opacity:1; }
+  .menu-btn{ display:none; background:none; border:0; cursor:pointer; font-size:.92rem; letter-spacing:.04em; padding:.4rem 0; }
+  @media (max-width:1100px){
+    .bar nav{ position:fixed; inset:0; background:var(--night); color:#fff; display:flex; align-items:center; padding:5rem var(--pad) 3rem; opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s; overflow:auto; }
+    .bar.open nav{ opacity:1; visibility:visible; }
+    .bar nav ul{ flex-direction:column; align-items:flex-start; gap:1.1rem; }
+    .bar nav a{ font-family:var(--serif); font-size:clamp(1.8rem,7vw,2.6rem); opacity:1; }
+    .bar nav a .rn{ display:inline-block; min-width:3.2rem; font-size:.8em; }
+    .bar nav .lang{ margin-top:1rem; font-size:.9rem; }
+    .menu-btn{ display:block; position:relative; z-index:2; }
+    .bar.open .menu-btn{ color:#fff; }
+    .bar.open .mark{ color:#fff; position:relative; z-index:2; opacity:1; }
   }
 
-  /* ---------- titre ---------- */
-  .intro{ padding:clamp(1.6rem,4.5vw,3.5rem) 0 0; }
-  h1{
-    font-weight:300; text-transform:uppercase; letter-spacing:.07em;
-    font-size:clamp(2.2rem,7.2vw,6rem); line-height:1.02;
+  /* ---------- héros ---------- */
+  .hero{ position:relative; height:100vh; height:100svh; min-height:560px; background:var(--night); color:#fff; overflow:hidden; }
+  .hero::before{ content:""; position:absolute; left:0; right:0; top:0; height:9rem; z-index:1; background:linear-gradient(rgba(0,0,0,.55),transparent); pointer-events:none; }
+  .hero-slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.8s var(--ease); }
+  .hero-slide.on{ opacity:1; }
+  .hero-bg{ position:absolute; inset:-8%; width:116%; height:116%; object-fit:cover; filter:blur(38px) brightness(.38) saturate(1.15); transform:scale(1.05); }
+  .hero-art{ position:absolute; top:7.5rem; bottom:7rem; right:var(--pad); left:44%; height:auto; }
+  .hero-art img{ width:100%; height:100%; object-fit:contain; object-position:center; transform:scale(1.04); transition:transform 9s linear; box-shadow:none; }
+  .hero-slide.on .hero-art img{ transform:scale(1); }
+  .hero-copy{ position:absolute; left:var(--pad); bottom:clamp(3rem,9vh,6rem); width:calc(44% - var(--pad) - 2.5rem); max-width:36rem; z-index:2; }
+  .hero h1{ font-family:var(--serif); font-weight:400; font-size:clamp(3rem,8.5vw,8.2rem); line-height:.92; letter-spacing:.01em; }
+  .hero h1 span{ display:block; overflow:hidden; }
+  .hero h1 span b{ display:block; font-weight:400; transform:translateY(105%); animation:rise 1.3s var(--ease) forwards; }
+  .hero h1 span:nth-child(2) b{ animation-delay:.12s; }
+  @keyframes rise{ to{ transform:none; } }
+  .hero-line{ width:clamp(6rem,14vw,11rem); height:1px; background:linear-gradient(90deg,var(--gold-hi),var(--gold)); margin:1.6rem 0 1.3rem; transform:scaleX(0); transform-origin:left; animation:draw 1.6s .6s var(--ease) forwards; }
+  @keyframes draw{ to{ transform:scaleX(1); } }
+  .hero-sub{ font-size:clamp(1rem,1.3vw,1.15rem); line-height:1.6; color:rgba(255,255,255,.82); max-width:34rem; opacity:0; animation:fade 1.2s .9s forwards; }
+  @keyframes fade{ to{ opacity:1; } }
+  .hero-cap{ position:absolute; right:var(--pad); bottom:2.2rem; z-index:2; font-size:.85rem; color:rgba(255,255,255,.75); text-align:right; }
+  .hero-cap em{ color:#fff; }
+  .hero-cue{ position:absolute; left:50%; bottom:1.4rem; z-index:2; width:1px; height:3rem; background:rgba(255,255,255,.25); overflow:hidden; }
+  .hero-cue::after{ content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--gold-hi); animation:cue 2.4s var(--ease) infinite; }
+  @keyframes cue{ to{ top:110%; } }
+  @media (max-width:820px){
+    .hero-art{ top:5rem; bottom:auto; left:var(--pad); right:var(--pad); width:auto; height:52%; }
+    .hero-copy{ width:auto; max-width:none; right:var(--pad); bottom:4.5rem; }
+    .hero-cap{ left:var(--pad); right:auto; text-align:left; bottom:1.4rem; }
+    .hero-cue{ display:none; }
   }
-  .sub{ margin-top:1.3rem; color:var(--muted); max-width:56ch; font-size:1.02rem; }
-  .gold-rule{ border:0; border-top:1px solid var(--gold); margin-top:clamp(1.3rem,2.6vw,2rem); }
 
-  section{ padding-top:clamp(3rem,7vw,6rem); }
-  #works{ padding-top:clamp(1.6rem,3.5vw,2.6rem); }
-  h2{ font-weight:300; font-size:clamp(1.5rem,2.6vw,2rem); letter-spacing:.005em; line-height:1.2; }
+  /* ---------- ligne dorée qui suit la lecture ---------- */
+  .thread{ position:fixed; top:0; bottom:0; right:clamp(.5rem,1.6vw,1.4rem); width:28px; z-index:5; pointer-events:none; opacity:0; transition:opacity .6s; }
+  .thread.on{ opacity:1; }
+  .thread svg{ width:100%; height:100%; overflow:visible; }
+  .thread path{ fill:none; stroke:var(--gold); stroke-width:1.2; vector-effect:non-scaling-stroke; }
+  .thread .knot{ fill:var(--gold); }
+  @media (max-width:820px){ .thread{ display:none; } }
+
+  /* ---------- apparitions au défilement ---------- */
+  .js .rv{ opacity:0; transform:translateY(28px); transition:opacity 1s var(--ease), transform 1.1s var(--ease); transition-delay:var(--d,0s); }
+  .js .rv.in{ opacity:1; transform:none; }
+
+  section{ padding-top:clamp(4rem,9vw,7.5rem); }
+  .sec-head{ display:flex; align-items:baseline; gap:1rem; }
+  .sec-head .rn{ font-size:clamp(1.3rem,2vw,1.7rem); min-width:2.6rem; }
+  h2{ font-family:var(--serif); font-weight:400; font-size:clamp(2rem,3.6vw,3rem); letter-spacing:.005em; line-height:1.1; }
+  .sec-rule{ height:1px; background:var(--gold); margin-top:1rem; transform:scaleX(0); transform-origin:left; transition:transform 1.4s var(--ease) .15s; }
+  .in .sec-rule, .sec-rule.in{ transform:scaleX(1); }
+  .lede{ color:var(--muted); margin-top:1rem; max-width:58ch; }
 
   /* ---------- œuvres ---------- */
+  #works{ padding-top:clamp(3.5rem,7vw,6rem); }
   .filters{ display:flex; flex-wrap:wrap; gap:.4rem 1.7rem; margin:1rem 0 1.5rem; }
   .filters button{
     background:none; border:0; border-bottom:1px solid transparent; padding:.15rem 0;
-    font-size:.95rem; color:var(--muted); cursor:pointer;
+    font-size:.95rem; color:var(--muted); cursor:pointer; transition:color .2s, border-color .3s;
   }
   .filters button:hover{ color:var(--ink); }
-  .filters button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
+  .filters button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--gold); }
   .grid{
     display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
     gap:clamp(2.4rem,4.5vw,4rem) clamp(1.2rem,3vw,2.5rem);
@@ -82,22 +140,25 @@
   @media (max-width:980px){ .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:560px){ .grid{ grid-template-columns:minmax(0,1fr); } }
   .work[hidden]{ display:none; }
-  .work-img{ display:block; aspect-ratio:4/5; cursor:zoom-in; }
-  .work-img img{ width:100%; height:100%; object-fit:contain; object-position:center bottom; transition:opacity .2s; }
-  .work-img:hover img{ opacity:.88; }
+  .work{ animation:none; }
+  .grid .work.pop{ animation:pop .9s var(--ease) both; animation-delay:var(--d,0s); }
+  @keyframes pop{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }
+  .work-img{ display:block; aspect-ratio:4/5; cursor:zoom-in; overflow:hidden; }
+  .work-img img{ width:100%; height:100%; object-fit:contain; object-position:center bottom; transition:transform 1.2s var(--ease), opacity .3s; }
+  .work-img:hover img{ transform:scale(1.035); }
   .work figcaption{ margin-top:.9rem; font-size:.9rem; color:var(--muted); line-height:1.45; }
   .cap-title{ color:var(--ink); font-size:.97rem; }
   .cap-title em{ font-style:italic; }
 
-  /* ---------- diaporama : grande image + vignettes ---------- */
+  /* ---------- diaporama ---------- */
   .show[hidden], .grid[hidden]{ display:none; }
-  .show{ margin-bottom:clamp(3rem,6vw,5rem); }
-  .show-stage{ position:relative; display:block; width:100%; height:clamp(320px,64vh,740px); background:none; border:0; cursor:zoom-in; overflow:hidden; }
-  .show-stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .9s ease; }
-  .show-stage img.on{ opacity:1; }
+  .show{ margin-bottom:clamp(1rem,3vw,2rem); }
+  .show-stage{ position:relative; display:block; width:100%; height:clamp(320px,66vh,760px); background:none; border:0; cursor:zoom-in; overflow:hidden; }
+  .show-stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transform:scale(1.025); transition:opacity 1.1s var(--ease), transform 6s var(--ease); }
+  .show-stage img.on{ opacity:1; transform:scale(1); }
   .thumbs{ position:relative; display:flex; gap:clamp(.7rem,1.6vw,1.2rem); overflow-x:auto; scrollbar-width:none; margin-top:1.2rem; }
   .thumbs::-webkit-scrollbar{ display:none; }
-  .thumb{ flex:0 0 auto; border:0; border-bottom:1px solid transparent; background:none; padding:0 0 .4rem; cursor:pointer; opacity:.55; transition:opacity .2s; }
+  .thumb{ flex:0 0 auto; border:0; border-bottom:1px solid transparent; background:none; padding:0 0 .4rem; cursor:pointer; opacity:.5; transition:opacity .3s; }
   .thumb img{ display:block; width:clamp(72px,9vw,118px); aspect-ratio:1; object-fit:cover; }
   .thumb:hover{ opacity:.85; }
   .thumb[aria-current="true"]{ opacity:1; border-bottom-color:var(--gold); }
@@ -106,28 +167,27 @@
   .show-cap .cap-title{ color:var(--ink); font-size:1rem; }
   .show-ctl{ display:flex; align-items:center; gap:1.3rem; font-size:.92rem; white-space:nowrap; }
   .show-ctl button{ background:none; border:0; cursor:pointer; padding:.3rem 0; }
-  .show-ctl button:hover{ text-decoration:underline; text-underline-offset:4px; }
+  .show-ctl button:hover{ text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:4px; }
   .show-count{ color:var(--muted); font-variant-numeric:tabular-nums; }
-  .top-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.6rem 2rem; margin:1rem 0 1.5rem; }
+  .top-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.6rem 2rem; margin:1.6rem 0 1.5rem; }
   .top-row .filters{ margin:0; }
   .views{ display:flex; gap:1.2rem; }
   .views button{ background:none; border:0; border-bottom:1px solid transparent; padding:.15rem 0; font-size:.95rem; color:var(--muted); cursor:pointer; }
   .views button:hover{ color:var(--ink); }
-  .views button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--ink); }
+  .views button[aria-pressed="true"]{ color:var(--ink); border-bottom-color:var(--gold); }
   @media (max-width:640px){ .show-bar{ flex-direction:column; gap:.8rem; } }
 
   /* ---------- visionneuse ---------- */
-  .lb{ position:fixed; inset:0; z-index:50; background:#fff; display:none; }
-  .lb.open{ display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,27rem); height:100vh; height:100dvh; }
+  .lb{ position:fixed; inset:0; z-index:60; background:#fff; display:none; }
+  .lb.open{ display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,27rem); height:100vh; height:100dvh; animation:fade .35s forwards; opacity:0; }
   .lb-stage{ min-height:0; padding:4rem 2.5rem 2rem; }
   .lb-stage img{ width:100%; height:100%; object-fit:contain; }
   .lb-side{ overflow:auto; padding:4rem 2rem 0; border-left:1px solid var(--rule); display:flex; flex-direction:column; }
   .lb-side figcaption{ font-size:.95rem; color:var(--muted); line-height:1.5; }
   .lb-side .cap-title{ font-size:1.2rem; margin-bottom:.35rem; }
-  .lb-desc{ margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid var(--rule); }
+  .lb-desc{ margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid var(--gold); margin-bottom:1.5rem; }
   .lb-desc p{ font-size:.97rem; line-height:1.7; margin-bottom:.95rem; max-width:60ch; }
   .lb-nav{ margin-top:auto; position:sticky; bottom:0; background:#fff; padding:1rem 0 1.2rem; border-top:1px solid var(--rule); display:flex; align-items:center; gap:1.4rem; font-size:.92rem; }
-  .lb-desc{ margin-bottom:1.5rem; }
   .lb-nav button, .lb-close{ background:none; border:0; cursor:pointer; padding:.3rem 0; }
   .lb-nav button:hover, .lb-close:hover{ text-decoration:underline; text-underline-offset:4px; }
   .lb-count{ margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
@@ -138,17 +198,61 @@
     .lb-side{ border-left:0; border-top:1px solid var(--rule); padding:1.2rem 1.25rem 0; }
   }
 
+  /* ---------- expositions ---------- */
+  .tabs{ display:flex; gap:1.8rem; margin:1.8rem 0 2.2rem; }
+  .tabs button{ background:none; border:0; border-bottom:1px solid transparent; padding:.2rem 0; font-size:1rem; color:var(--muted); cursor:pointer; }
+  .tabs button[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--gold); }
+  .tabs button:hover{ color:var(--ink); }
+  .expos{ display:grid; gap:clamp(2.5rem,5vw,4.5rem); }
+  .expo{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; }
+  .expo:nth-child(even){ grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); }
+  .expo:nth-child(even) .expo-img{ order:2; }
+  .expo-img{ display:block; overflow:hidden; background:#f4f2ee; aspect-ratio:4/3; }
+  .expo-img img{ width:100%; height:100%; object-fit:cover; transition:transform 1.6s var(--ease); }
+  .expo:hover .expo-img img{ transform:scale(1.04); }
+  .expo-kind{ font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+  .expo h3{ font-family:var(--serif); font-weight:400; font-size:clamp(1.8rem,3.2vw,2.7rem); line-height:1.1; margin:.5rem 0 .8rem; }
+  .expo-meta{ color:var(--muted); line-height:1.6; }
+  .expo-meta strong{ color:var(--ink); font-weight:400; }
+  .expo p.txt{ margin-top:1rem; line-height:1.7; max-width:52ch; }
+  .expo-badge{ display:inline-block; margin-top:1rem; font-size:.8rem; border:1px solid var(--gold); color:var(--gold); padding:.15rem .6rem; letter-spacing:.06em; }
+  .expo-list{ border-bottom:1px solid var(--rule); }
+  .expo-row{ display:grid; grid-template-columns:7rem minmax(0,1fr) minmax(0,auto); gap:1.2rem; padding:1.1rem 0; border-top:1px solid var(--rule); align-items:baseline; }
+  .expo-row .y{ color:var(--muted); font-variant-numeric:tabular-nums; }
+  .expo-row .t{ font-family:var(--serif); font-size:1.35rem; }
+  .expo-row .p{ color:var(--muted); text-align:right; }
+  .empty{ color:var(--muted); }
+  @media (max-width:760px){
+    .expo, .expo:nth-child(even){ grid-template-columns:minmax(0,1fr); }
+    .expo:nth-child(even) .expo-img{ order:0; }
+    .expo-row{ grid-template-columns:4.5rem minmax(0,1fr); }
+    .expo-row .p{ grid-column:2; text-align:left; margin-top:-.6rem; }
+  }
+
+  /* ---------- actualités ---------- */
+  .news{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,3vw,2.5rem); margin-top:2.2rem; }
+  @media (max-width:980px){ .news{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px){ .news{ grid-template-columns:minmax(0,1fr); } }
+  .note{ border-top:1px solid var(--ink); padding-top:1.1rem; }
+  .note-img{ display:block; aspect-ratio:3/2; overflow:hidden; margin-bottom:1.1rem; background:#f4f2ee; }
+  .note-img img{ width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--ease); }
+  .note:hover .note-img img{ transform:scale(1.05); }
+  .note time{ font-size:.85rem; color:var(--gold); letter-spacing:.06em; }
+  .note h3{ font-family:var(--serif); font-weight:400; font-size:1.6rem; line-height:1.15; margin:.35rem 0 .6rem; }
+  .note p{ line-height:1.65; color:#222; }
+  .note a.more{ display:inline-block; margin-top:.7rem; font-size:.92rem; text-underline-offset:4px; text-decoration-color:var(--gold); }
+
   /* ---------- biographie ---------- */
-  .bio{ display:grid; grid-template-columns:minmax(240px,420px) minmax(0,1fr); gap:clamp(1.8rem,5vw,5rem); align-items:start; margin-top:2rem; }
-  .bio-portrait{ width:100%; height:auto; position:sticky; top:5rem; }
-  .bio-text p{ max-width:62ch; margin-bottom:1.2rem; font-size:1.05rem; line-height:1.7; }
-  .bio-text p.bio-lead{ font-size:1.4rem; line-height:1.5; font-weight:300; margin-bottom:1.6rem; }
-  .bio-sep{ letter-spacing:.5em; color:var(--muted); margin:2.2rem 0 1.6rem; }
+  .bio{ display:grid; grid-template-columns:minmax(240px,420px) minmax(0,1fr); gap:clamp(1.8rem,5vw,5rem); align-items:start; margin-top:2.4rem; }
+  .bio-portrait{ width:100%; height:auto; position:sticky; top:5.5rem; }
+  .bio-text p{ max-width:62ch; margin-bottom:1.2rem; font-size:1.05rem; line-height:1.75; }
+  .bio-text p.bio-lead{ font-family:var(--serif); font-size:clamp(1.55rem,2.3vw,1.95rem); line-height:1.35; font-weight:400; margin-bottom:1.7rem; }
+  .bio-sep{ letter-spacing:.5em; color:var(--gold); margin:2.2rem 0 1.6rem; }
   .bio-text p.bio-facts{ font-size:.97rem; line-height:1.75; color:#222; margin-bottom:.8rem; }
   @media (max-width:760px){ .bio{ grid-template-columns:minmax(0,1fr); } .bio-portrait{ position:static; max-width:420px; } }
 
   /* ---------- CV ---------- */
-  .cv{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.6rem clamp(2rem,6vw,6rem); margin-top:2rem; }
+  .cv{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.6rem clamp(2rem,6vw,6rem); margin-top:2.4rem; }
   @media (max-width:760px){ .cv{ grid-template-columns:minmax(0,1fr); } }
   .cv h3{ font-weight:500; font-size:1rem; margin-bottom:.6rem; }
   .cv-row{ display:grid; grid-template-columns:6.5rem minmax(0,1fr); gap:1rem; padding:.7rem 0; border-top:1px solid var(--rule); }
@@ -156,38 +260,78 @@
   .cv-date{ color:var(--muted); font-variant-numeric:tabular-nums; }
 
   /* ---------- films ---------- */
-  .films{ margin-top:2rem; display:grid; gap:3.5rem; }
+  .films{ margin-top:2.4rem; display:grid; gap:3.5rem; }
   .film{ max-width:960px; }
   .film video{ display:block; width:100%; aspect-ratio:16/9; background:#000; }
-  .film h3{ font-weight:400; font-size:1.2rem; margin-top:1rem; }
+  .film h3{ font-family:var(--serif); font-weight:400; font-size:1.6rem; margin-top:1rem; }
   .film .kind{ color:var(--muted); font-size:.9rem; margin-top:.15rem; }
   .film p.txt{ max-width:62ch; margin-top:.7rem; line-height:1.65; }
 
   /* ---------- publications ---------- */
-  .pubs{ margin-top:2rem; border-bottom:1px solid var(--rule); }
+  .pubs{ margin-top:2.4rem; border-bottom:1px solid var(--rule); }
   .pub{ border-top:1px solid var(--rule); }
   .pub summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:1.5rem; padding:1.2rem 0; }
   .pub summary::-webkit-details-marker{ display:none; }
-  .pub summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--muted); }
+  .pub summary::after{ content:"+"; font-size:1.4rem; line-height:1; color:var(--gold); }
   .pub[open] summary::after{ content:"–"; }
-  .pub-name{ display:block; font-size:1.2rem; }
+  .pub-name{ display:block; font-family:var(--serif); font-size:1.55rem; }
   .pub-meta{ display:block; color:var(--muted); font-size:.92rem; margin-top:.2rem; }
   .pub-body{ padding:0 0 1.8rem; max-width:64ch; }
   .pub-body p{ line-height:1.75; margin-bottom:1rem; }
 
+  /* ---------- infolettre (bloc sombre) ---------- */
+  .letter{ margin-top:clamp(5rem,10vw,8rem); background:var(--night); color:#fff; position:relative; overflow:hidden; }
+  .letter-in{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); padding-top:clamp(4rem,8vw,6.5rem); padding-bottom:clamp(4rem,8vw,6.5rem); position:relative; z-index:1; }
+  .letter h2{ color:#fff; font-size:clamp(2.2rem,4.2vw,3.6rem); }
+  .letter .rn{ display:block; margin-bottom:.8rem; font-size:1.4rem; }
+  .letter p.lede{ color:rgba(255,255,255,.72); }
+  .letter-art{ position:absolute; inset:0; pointer-events:none; opacity:.4; }
+  .letter-art path{ fill:none; stroke:var(--gold); stroke-width:1; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); transition:stroke-dashoffset 3.2s var(--ease); }
+  .letter.in .letter-art path{ stroke-dashoffset:0; }
+  @media (max-width:820px){ .letter-in{ grid-template-columns:minmax(0,1fr); } }
+
+  form .row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media (max-width:520px){ form .row{ grid-template-columns:minmax(0,1fr); } }
+  .field{ display:block; margin-bottom:1.1rem; }
+  .field span{ display:block; font-size:.82rem; letter-spacing:.04em; margin-bottom:.35rem; opacity:.8; }
+  .field input, .field textarea{ width:100%; background:transparent; border:0; border-bottom:1px solid currentColor; padding:.55rem 0; font-size:1.02rem; border-radius:0; outline:none; transition:border-color .3s; }
+  .field input:focus, .field textarea:focus{ border-bottom-color:var(--gold); }
+  .field textarea{ min-height:7.5rem; resize:vertical; border:1px solid currentColor; padding:.7rem; }
+  .letter .field input{ border-bottom-color:rgba(255,255,255,.45); }
+  .consent{ display:flex; gap:.7rem; align-items:flex-start; font-size:.86rem; line-height:1.5; margin:.4rem 0 1.4rem; opacity:.85; }
+  .consent input{ margin-top:.2rem; accent-color:var(--gold); width:1rem; height:1rem; flex:0 0 auto; }
+  .consent a{ text-underline-offset:3px; }
+  .btn{ display:inline-flex; align-items:center; gap:.7rem; background:var(--gold); color:#fff; border:0; padding:.85rem 1.6rem; font-size:.95rem; letter-spacing:.04em; cursor:pointer; transition:background .3s, transform .3s var(--ease); }
+  .btn:hover{ background:#9a7a30; transform:translateY(-1px); }
+  .btn[disabled]{ opacity:.6; cursor:wait; }
+  .msg{ margin-top:1rem; font-size:.95rem; min-height:1.4em; }
+  .msg.ok{ color:var(--gold-hi); }
+  .msg.err{ color:#e58b7a; }
+  .hp{ position:absolute; left:-9999px; }
+
   /* ---------- contact ---------- */
-  footer{ margin-top:clamp(4rem,9vw,8rem); border-top:1px solid var(--rule); padding:2.4rem 0 3rem; }
-  .foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:2rem; }
-  .foot h2{ font-size:1.15rem; margin-bottom:.8rem; }
-  .foot p{ line-height:1.8; }
+  .contact{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(2rem,6vw,6rem); margin-top:2.4rem; }
+  .contact-info p{ font-size:1.1rem; line-height:1.9; }
+  .contact-info a{ text-underline-offset:5px; text-decoration-color:var(--gold); }
+  .contact .msg.ok{ color:var(--gold); }
+  .contact .msg.err{ color:#b3452f; }
+  @media (max-width:820px){ .contact{ grid-template-columns:minmax(0,1fr); } }
+
+  footer{ margin-top:clamp(4rem,9vw,7rem); border-top:1px solid var(--rule); padding:2rem 0 2.6rem; }
+  .foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem 2rem; font-size:.88rem; color:var(--muted); }
   .foot a{ text-underline-offset:4px; }
-  .fine{ color:var(--muted); font-size:.88rem; align-self:flex-end; }
+  .foot nav{ display:flex; gap:1.4rem; flex-wrap:wrap; }
 
   @media (prefers-reduced-motion:reduce){
     html{ scroll-behavior:auto; }
-    *{ transition:none !important; }
+    *, *::before, *::after{ transition:none !important; animation:none !important; }
+    .hero h1 span b, .hero-line, .hero-sub{ transform:none; opacity:1; }
+    .js .rv{ opacity:1; transform:none; }
+    .sec-rule{ transform:none; }
+    .letter-art path{ stroke-dashoffset:0; }
   }
 </style>
+<script>document.documentElement.className += ' js';</script>
 </head>
 <body>
 <a class="skip i" href="#works" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
@@ -195,33 +339,69 @@
 <header class="bar" id="bar">
   <div class="wrap bar-in">
     <a class="mark" href="#top">Cherif Mama</a>
-    <nav aria-label="Navigation principale">
+    <button class="menu-btn i" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-fr="Menu" data-en="Menu">Menu</button>
+    <nav id="main-nav" aria-label="Navigation principale">
       <ul>
-        <li><a href="#works" class="i" data-fr="Œuvres" data-en="Works">Œuvres</a></li>
-        <li><a href="#biography" class="i" data-fr="Biographie" data-en="Biography">Biographie</a></li>
-        <li><a href="#cv">CV</a></li>
-        <li><a href="#films">Films &amp; VR</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#works"><span class="rn">I</span><span class="i" data-fr="Œuvres" data-en="Works">Œuvres</span></a></li>
+        <li><a href="#exhibitions"><span class="rn">II</span><span class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</span></a></li>
+        <li><a href="#news"><span class="rn">III</span><span class="i" data-fr="Actualités" data-en="News">Actualités</span></a></li>
+        <li><a href="#biography"><span class="rn">IV</span><span class="i" data-fr="Biographie" data-en="Biography">Biographie</span></a></li>
+        <li><a href="#films"><span class="rn">V</span>Films &amp; VR</a></li>
+        <li><a href="#publications"><span class="rn">VI</span>Publications</a></li>
+        <li><a href="#contact"><span class="rn">VII</span>Contact</a></li>
         <li><button class="lang" id="lang" type="button" aria-label="Changer de langue / Switch language">EN</button></li>
       </ul>
     </nav>
   </div>
 </header>
 
+<div class="thread" id="thread" aria-hidden="true">
+  <svg viewBox="0 0 28 1000" preserveAspectRatio="none">
+    <path id="thread-path" d="M14 0 C 4 90, 24 170, 14 260 S 4 430, 14 520 S 24 690, 14 780 S 4 920, 14 1000"/>
+  </svg>
+</div>
+
 <main id="top">
-  <div class="wrap">
-    <div class="intro">
-      <h1 id="name">Cherif Mama</h1>
-      <p class="sub i" data-fr="Artiste visuel basé à Montréal, né en Côte d’Ivoire et d’origine béninoise. Sa pratique explore l’identité, la mémoire, la migration et la coexistence." data-en="Visual artist based in Montreal, born in Côte d’Ivoire and of Beninese heritage. His practice explores identity, memory, migration, and coexistence.">Artiste visuel basé à Montréal, né en Côte d’Ivoire et d’origine béninoise. Sa pratique explore l’identité, la mémoire, la migration et la coexistence.</p>
-      <hr class="gold-rule">
+  <section class="hero" id="hero" aria-label="Cherif Mama">
+    <div class="hero-slide on" data-title="The Twins 2" data-year="2026">
+      <img class="hero-bg" src="the-twins-2.jpg" alt="">
+      <div class="hero-art"><img src="the-twins-2.jpg" alt="The Twins 2, 2026 — technique mixte sur toile"></div>
+    </div>
+    <div class="hero-slide" data-title="Cahier d’un retour au pays natal" data-year="2026">
+      <img class="hero-bg" data-src="cahier-d-un-retour-au-pays-natal.jpg" alt="">
+      <div class="hero-art"><img data-src="cahier-d-un-retour-au-pays-natal.jpg" alt="Cahier d’un retour au pays natal, 2026 — technique mixte sur toile"></div>
+    </div>
+    <div class="hero-slide" data-title="Retour" data-year="">
+      <img class="hero-bg" data-src="retour.jpg" alt="">
+      <div class="hero-art"><img data-src="retour.jpg" alt="Retour — installation, technique mixte"></div>
+    </div>
+    <div class="hero-slide" data-title="The Twins" data-year="2026">
+      <img class="hero-bg" data-src="the-twins.jpg" alt="">
+      <div class="hero-art"><img data-src="the-twins.jpg" alt="The Twins, 2026 — technique mixte sur toile"></div>
+    </div>
+    <div class="hero-slide" data-title="Golden Lines I" data-year="2024">
+      <img class="hero-bg" data-src="golden-lines-i.jpg" alt="">
+      <div class="hero-art"><img data-src="golden-lines-i.jpg" alt="Golden Lines I, 2024 — technique mixte sur toile"></div>
     </div>
 
-    <!-- ŒUVRES -->
+    <div class="hero-copy">
+      <h1 id="name"><span><b>Cherif</b></span><span><b>Mama</b></span></h1>
+      <div class="hero-line"></div>
+      <p class="hero-sub i" data-fr="Artiste visuel à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient." data-en="Visual artist in Montreal. He maps diasporic identity: what our origins bequeath to us, what elsewhere gives us, and the golden lines that link them.">Artiste visuel à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient.</p>
+    </div>
+    <p class="hero-cap" id="hero-cap" aria-live="off"><em>The Twins 2</em>, 2026</p>
+    <a class="hero-cue" href="#works" aria-label="Défiler vers les œuvres"></a>
+  </section>
+
+  <div class="wrap">
+    <!-- I. ŒUVRES -->
     <section id="works" aria-labelledby="works-h">
       <span id="peinture"></span><span id="sculpture"></span>
-      <h2 id="works-h" class="i" data-fr="Œuvres" data-en="Works">Œuvres</h2>
-      <div class="top-row">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">I</span><h2 id="works-h" class="i" data-fr="Œuvres" data-en="Works">Œuvres</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="top-row rv">
       <div class="filters" role="group" aria-label="Filtrer les œuvres">
         <button type="button" data-filter="all" aria-pressed="true" class="i" data-fr="Tout" data-en="All">Tout</button>
         <button type="button" data-filter="golden-lines" aria-pressed="false">Golden Lines</button>
@@ -234,7 +414,7 @@
         <button type="button" data-view="grid" aria-pressed="false" class="i" data-fr="Grille" data-en="Grid">Grille</button>
       </div>
       </div>
-      <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Diaporama des œuvres">
+      <div class="show rv" id="show" role="region" aria-roledescription="carousel" aria-label="Diaporama des œuvres">
         <button class="show-stage" id="show-stage" type="button" aria-label="Agrandir l’œuvre"><img alt=""><img alt=""></button>
         <div class="thumbs" id="thumbs"></div>
         <div class="show-bar">
@@ -450,68 +630,97 @@
       </figure>
       <figure class="work" data-series="sculpture">
         <a class="work-img" href="vestiges-identitaires-1.jpg" aria-label="Vestiges identitaires 1">
-          <img src="vestiges-identitaires-1.jpg" data-th="th-vestiges-identitaires-1.jpg" alt="Vestiges identitaires 1, 2026 — Technique mixte" width="1168" height="1800" loading="lazy">
+          <img src="vestiges-identitaires-1.jpg" data-th="th-vestiges-identitaires-1.jpg" alt="Vestiges identitaires 1, 2026 — Sculpture, technique mixte" width="1168" height="1800" loading="lazy">
         </a>
         <figcaption>
           <p class="cap-title"><em>Vestiges identitaires 1</em>, 2026</p>
-          <p class="cap-line i" data-fr="Technique mixte" data-en="Mixed media">Technique mixte</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
         </figcaption>
         
       </figure>
       <figure class="work" data-series="sculpture">
         <a class="work-img" href="vestiges-identitaires-2.jpg" aria-label="Vestiges identitaires 2">
-          <img src="vestiges-identitaires-2.jpg" data-th="th-vestiges-identitaires-2.jpg" alt="Vestiges identitaires 2, 2026 — Technique mixte" width="941" height="1672" loading="lazy">
+          <img src="vestiges-identitaires-2.jpg" data-th="th-vestiges-identitaires-2.jpg" alt="Vestiges identitaires 2, 2026 — Sculpture, technique mixte" width="941" height="1672" loading="lazy">
         </a>
         <figcaption>
           <p class="cap-title"><em>Vestiges identitaires 2</em>, 2026</p>
-          <p class="cap-line i" data-fr="Technique mixte" data-en="Mixed media">Technique mixte</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
         </figcaption>
         
       </figure>
       <figure class="work" data-series="sculpture">
         <a class="work-img" href="vestiges-identitaires-3.jpg" aria-label="Vestiges identitaires 3">
-          <img src="vestiges-identitaires-3.jpg" data-th="th-vestiges-identitaires-3.jpg" alt="Vestiges identitaires 3, 2026 — Technique mixte" width="1006" height="1564" loading="lazy">
+          <img src="vestiges-identitaires-3.jpg" data-th="th-vestiges-identitaires-3.jpg" alt="Vestiges identitaires 3, 2026 — Sculpture, technique mixte" width="1006" height="1564" loading="lazy">
         </a>
         <figcaption>
           <p class="cap-title"><em>Vestiges identitaires 3</em>, 2026</p>
-          <p class="cap-line i" data-fr="Technique mixte" data-en="Mixed media">Technique mixte</p><p class="cap-line i" data-fr="36 × 48 po" data-en="36 × 48 in">36 × 48 po</p>
+          <p class="cap-line i" data-fr="Sculpture, technique mixte" data-en="Sculpture, mixed media">Sculpture, technique mixte</p>
         </figcaption>
         
       </figure>
+      </div>    </section>
+
+    <!-- II. EXPOSITIONS (contenu : data/expositions.json) -->
+    <section id="exhibitions" aria-labelledby="expo-h">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">II</span><h2 id="expo-h" class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</h2></div>
+        <div class="sec-rule"></div>
       </div>
+      <div class="tabs rv" role="tablist" aria-label="Expositions">
+        <button type="button" role="tab" id="tab-now" aria-selected="true" aria-controls="expo-now" class="i" data-fr="En cours et à venir" data-en="Current &amp; upcoming">En cours et à venir</button>
+        <button type="button" role="tab" id="tab-past" aria-selected="false" aria-controls="expo-past" class="i" data-fr="Passées" data-en="Past">Passées</button>
+      </div>
+      <div id="expo-now" role="tabpanel" aria-labelledby="tab-now" class="expos"></div>
+      <div id="expo-past" role="tabpanel" aria-labelledby="tab-past" class="expo-list" hidden></div>
     </section>
 
-    <!-- BIOGRAPHIE -->
+    <!-- III. ACTUALITÉS (contenu : data/actualites.json) -->
+    <section id="news" aria-labelledby="news-h">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">III</span><h2 id="news-h" class="i" data-fr="Actualités" data-en="News">Actualités</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="news" id="news-list"></div>
+    </section>
+
+    <!-- IV. BIOGRAPHIE -->
     <section id="biography" aria-labelledby="bio-h">
       <span id="about"></span>
-      <h2 id="bio-h" class="i" data-fr="Biographie" data-en="Biography">Biographie</h2>
+      <div class="rv">
+        <div class="sec-head"><span class="rn">IV</span><h2 id="bio-h" class="i" data-fr="Biographie" data-en="Biography">Biographie</h2></div>
+        <div class="sec-rule"></div>
+      </div>
       <div class="bio">
-        <img class="bio-portrait" src="atelier-cherif-mama.jpg" alt="Cherif Mama dans son atelier, devant ses toiles" width="1086" height="1130" loading="lazy">
+        <img class="bio-portrait rv" src="atelier-cherif-mama.jpg" alt="Cherif Mama dans son atelier, devant ses toiles" width="1086" height="1130" loading="lazy">
         <div class="bio-text">
-          <p class="bio-lead i" data-fr="Cherif Mama est un artiste visuel né en Côte d’Ivoire, d’origine béninoise, et installé à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient." data-en="Cherif Mama is a visual artist born in Côte d’Ivoire, of Beninese heritage, and based in Montreal. He maps diasporic identity: what our origins bequeath to us, what elsewhere gives us, and the golden lines that link them.">Cherif Mama est un artiste visuel né en Côte d’Ivoire, d’origine béninoise, et installé à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient.</p>
-          <p class="i" data-fr="Au fil des années, il a construit un langage visuel qui lui est propre : un ensemble de symboles qui circulent entre ses peintures et ses sculptures, comme les signes d’une même carte. Chacun marque un repère, une mémoire ou un chemin pour mieux se comprendre." data-en="Over the years, he has built a visual language of his own: a set of symbols that move between his paintings and his sculptures, like the signs of a single map. Each one marks a landmark, a memory or a path toward understanding oneself better.">Au fil des années, il a construit un langage visuel qui lui est propre : un ensemble de symboles qui circulent entre ses peintures et ses sculptures, comme les signes d’une même carte. Chacun marque un repère, une mémoire ou un chemin pour mieux se comprendre.</p>
-          <p class="i" data-fr="Les lignes dorées, elles, font écho à une philosophie : s’accepter tel qu’on est, dans son imperfection. Elles ne cachent pas les cassures, elles les recouvrent d’or." data-en="The golden lines, for their part, echo a philosophy: accepting oneself as one is, imperfections included. They do not hide the breaks; they cover them with gold.">Les lignes dorées, elles, font écho à une philosophie : s’accepter tel qu’on est, dans son imperfection. Elles ne cachent pas les cassures, elles les recouvrent d’or.</p>
-          <p class="i" data-fr="Peu à peu, ce vocabulaire dessine un atlas personnel, qui parle aussi de tous ceux qui vivent entre plusieurs mondes." data-en="Little by little, this vocabulary draws a personal atlas, one that also speaks of all those who live between several worlds.">Peu à peu, ce vocabulaire dessine un atlas personnel, qui parle aussi de tous ceux qui vivent entre plusieurs mondes.</p>
-          <p class="i" data-fr="Parallèlement, il explore l’intelligence artificielle comme partenaire de création, à la fois outil et objet de recherche. Il y questionne la place des artistes noirs dans les processus d’innovation en art, et la façon dont ces technologies peuvent élargir la création sans effacer les perspectives trop souvent laissées de côté." data-en="Alongside this, he explores artificial intelligence as a creative partner, both a tool and an object of research. He questions the place of Black artists in the processes of innovation in art, and the way these technologies can broaden creation without erasing the perspectives too often left out.">Parallèlement, il explore l’intelligence artificielle comme partenaire de création, à la fois outil et objet de recherche. Il y questionne la place des artistes noirs dans les processus d’innovation en art, et la façon dont ces technologies peuvent élargir la création sans effacer les perspectives trop souvent laissées de côté.</p>
-          <p class="i" data-fr="Son travail invite à voir l’identité non pas comme une origine unique, mais comme une carte en mouvement, où plusieurs histoires cohabitent dans une même personne." data-en="His work invites us to see identity not as a single origin, but as a map in motion, where several stories coexist within one person.">Son travail invite à voir l’identité non pas comme une origine unique, mais comme une carte en mouvement, où plusieurs histoires cohabitent dans une même personne.</p>
+          <p class="bio-lead rv i" data-fr="Cherif Mama est un artiste visuel né en Côte d’Ivoire, d’origine béninoise, et installé à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient." data-en="Cherif Mama is a visual artist born in Côte d’Ivoire, of Beninese heritage, and based in Montreal. He maps diasporic identity: what our origins bequeath to us, what elsewhere gives us, and the golden lines that link them.">Cherif Mama est un artiste visuel né en Côte d’Ivoire, d’origine béninoise, et installé à Montréal. Il cartographie l’identité diasporique : ce que nos origines nous lèguent, ce que l’ailleurs nous donne, et les lignes d’or qui les relient.</p>
+          <p class="rv i" data-fr="Au fil des années, il a construit un langage visuel qui lui est propre : un ensemble de symboles qui circulent entre ses peintures et ses sculptures, comme les signes d’une même carte. Chacun marque un repère, une mémoire ou un chemin pour mieux se comprendre." data-en="Over the years, he has built a visual language of his own: a set of symbols that move between his paintings and his sculptures, like the signs of a single map. Each one marks a landmark, a memory or a path toward understanding oneself better.">Au fil des années, il a construit un langage visuel qui lui est propre : un ensemble de symboles qui circulent entre ses peintures et ses sculptures, comme les signes d’une même carte. Chacun marque un repère, une mémoire ou un chemin pour mieux se comprendre.</p>
+          <p class="rv i" data-fr="Les lignes dorées, elles, font écho à une philosophie : s’accepter tel qu’on est, dans son imperfection. Elles ne cachent pas les cassures, elles les recouvrent d’or." data-en="The golden lines, for their part, echo a philosophy: accepting oneself as one is, imperfections included. They do not hide the breaks; they cover them with gold.">Les lignes dorées, elles, font écho à une philosophie : s’accepter tel qu’on est, dans son imperfection. Elles ne cachent pas les cassures, elles les recouvrent d’or.</p>
+          <p class="rv i" data-fr="Peu à peu, ce vocabulaire dessine un atlas personnel, qui parle aussi de tous ceux qui vivent entre plusieurs mondes." data-en="Little by little, this vocabulary draws a personal atlas, one that also speaks of all those who live between several worlds.">Peu à peu, ce vocabulaire dessine un atlas personnel, qui parle aussi de tous ceux qui vivent entre plusieurs mondes.</p>
+          <p class="rv i" data-fr="Son travail invite à voir l’identité non pas comme une origine unique, mais comme une carte en mouvement, où plusieurs histoires cohabitent dans une même personne." data-en="His work invites us to see identity not as a single origin, but as a map in motion, where several stories coexist within one person.">Son travail invite à voir l’identité non pas comme une origine unique, mais comme une carte en mouvement, où plusieurs histoires cohabitent dans une même personne.</p>
           <p class="bio-sep" aria-hidden="true">* * *</p>
           <p class="bio-facts i" data-fr="CHERIF MAMA (né en Côte d’Ivoire, d’origine béninoise) vit et travaille à Montréal, Canada." data-en="CHERIF MAMA (born in Côte d’Ivoire, of Beninese heritage) lives and works in Montreal, Canada.">CHERIF MAMA (né en Côte d’Ivoire, d’origine béninoise) vit et travaille à Montréal, Canada.</p>
-          <p class="bio-facts i" data-html data-fr="Expositions solo : <em>Coexistence</em>, Montréal (2025). Expositions collectives : <em>Miami Set 001</em>, Miami (2025)." data-en="Solo exhibitions include: <em>Coexistence</em>, Montreal (2025). Group exhibitions: <em>Miami Set 001</em>, Miami (2025).">Expositions solo : <em>Coexistence</em>, Montréal (2025). Expositions collectives : <em>Miami Set 001</em>, Miami (2025).</p>
+          <p class="bio-facts i" id="bio-expos" data-html data-fr="Expositions : <em>Coexistence 001</em>, Montréal (2026) ; <em>Coexistence</em>, Montréal (2025, solo) ; <em>Miami Set 001</em>, Miami (2025, collective)." data-en="Exhibitions: <em>Coexistence 001</em>, Montreal (2026); <em>Coexistence</em>, Montreal (2025, solo); <em>Miami Set 001</em>, Miami (2025, group).">Expositions : <em>Coexistence 001</em>, Montréal (2026) ; <em>Coexistence</em>, Montréal (2025, solo) ; <em>Miami Set 001</em>, Miami (2025, collective).</p>
         </div>
       </div>
     </section>
 
     <!-- CV -->
     <section id="cv" aria-labelledby="cv-h">
-      <h2 id="cv-h">CV</h2>
-      <div class="cv">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">·</span><h2 id="cv-h">CV</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="cv rv">
         <div>
           <h3 class="i" data-fr="Expositions" data-en="Exhibitions">Expositions</h3>
+          <div id="cv-expos">
           <div class="cv-row"><span class="cv-date">2025</span><span class="i" data-fr="Exposition collective — Miami Set 001, Miami" data-en="Group exhibition — Miami Set 001, Miami">Exposition collective — Miami Set 001, Miami</span></div>
           <div class="cv-row"><span class="cv-date">2025</span><span class="i" data-fr="Exposition solo — Coexistence, Montréal" data-en="Solo exhibition — Coexistence, Montreal">Exposition solo — Coexistence, Montréal</span></div>
+          </div>
         </div>
         <div>
-          <h3 class="i" data-fr="Parcours professionnel" data-en="Employment">Parcours professionnel</h3>
+          <h3 class="i" data-fr="Parcours" data-en="Practice">Parcours</h3>
           <div class="cv-row"><span class="cv-date">2021 – 2026</span><span class="i" data-fr="Artiste multidisciplinaire" data-en="Multidisciplinary artist">Artiste multidisciplinaire</span></div>
           <div class="cv-row"><span class="cv-date">2025 – 2026</span><span class="i" data-fr="Recherche-création" data-en="Research-creation">Recherche-création</span></div>
         </div>
@@ -521,18 +730,21 @@
         </div>
         <div>
           <h3 class="i" data-fr="Formation" data-en="Education">Formation</h3>
-          <div class="cv-row solo"><span class="i" data-fr="Artiste visuel indépendant" data-en="Independent visual artist">Artiste visuel indépendant</span></div>
+          <div class="cv-row solo"><span class="i" data-fr="Autodidacte" data-en="Self-taught">Autodidacte</span></div>
           <h3 class="i" data-fr="Domaines de pratique" data-en="Areas of practice" style="margin-top:1.8rem">Domaines de pratique</h3>
-          <div class="cv-row solo"><span class="i" data-fr="Peinture, sculpture, recherche-création, art numérique, installation" data-en="Painting, sculpture, research-creation, digital art, installation">Peinture, sculpture, recherche-création, art numérique, installation</span></div>
+          <div class="cv-row solo"><span class="i" data-fr="Peinture, sculpture, installation, film et réalité virtuelle" data-en="Painting, sculpture, installation, film and virtual reality">Peinture, sculpture, installation, film et réalité virtuelle</span></div>
         </div>
       </div>
     </section>
 
-    <!-- FILMS & VR -->
+    <!-- V. FILMS & VR -->
     <section id="films" aria-labelledby="films-h">
-      <h2 id="films-h">Films &amp; VR</h2>
+      <div class="rv">
+        <div class="sec-head"><span class="rn">V</span><h2 id="films-h">Films &amp; VR</h2></div>
+        <div class="sec-rule"></div>
+      </div>
       <div class="films">
-        <article class="film">
+        <article class="film rv">
           <video controls preload="none" playsinline poster="court-metrage-poster.jpg">
             <source src="court-metrage.mp4" type="video/mp4">
           </video>
@@ -540,21 +752,24 @@
           <p class="kind i" data-fr="Court-métrage · environ 1 min · en finalisation" data-en="Short film · about 1 min · in final edits">Court-métrage · environ 1 min · en finalisation</p>
           <p class="txt i" data-fr="Un court-métrage poétique sur les lignes invisibles qui relient le Bénin à sa mémoire, ses générations et son identité, malgré les ruptures de l’Histoire." data-en="A poetic short film on the invisible lines that connect Benin to its memory, its generations and its identity, despite the ruptures of History.">Un court-métrage poétique sur les lignes invisibles qui relient le Bénin à sa mémoire, ses générations et son identité, malgré les ruptures de l’Histoire.</p>
         </article>
-        <article class="film">
+        <article class="film rv">
           <video controls preload="none" playsinline poster="vr-teaser-poster.jpg">
             <source src="vr-teaser.mp4" type="video/mp4">
           </video>
           <h3 class="i" data-fr="Les lignes invisibles du Bénin — l’expérience VR" data-en="The Invisible Lines of Benin — the VR experience">Les lignes invisibles du Bénin — l’expérience VR</h3>
-          <p class="kind i" data-fr="Expérience VR / XR · teaser · recherche-création" data-en="VR / XR experience · teaser · research-creation">Expérience VR / XR · teaser · recherche-création</p>
+          <p class="kind i" data-fr="Expérience VR / XR · teaser" data-en="VR / XR experience · teaser">Expérience VR / XR · teaser</p>
           <p class="txt i" data-fr="Un premier teaser de l’expérience immersive. Le projet est en cours de développement — la description complète suivra." data-en="A first teaser of the immersive experience. The project is in development — the full description will follow.">Un premier teaser de l’expérience immersive. Le projet est en cours de développement — la description complète suivra.</p>
         </article>
       </div>
     </section>
 
-    <!-- PUBLICATIONS -->
+    <!-- VI. PUBLICATIONS -->
     <section id="publications" aria-labelledby="pub-h">
-      <h2 id="pub-h">Publications</h2>
-      <div class="pubs">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">VI</span><h2 id="pub-h">Publications</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="pubs rv">
         <details class="pub">
           <summary>
             <span><span class="pub-name">Les lignes invisibles</span><span class="pub-meta i" data-fr="Livre · manuscrit en recherche d’éditeur" data-en="Book · manuscript seeking a publisher">Livre · manuscrit en recherche d’éditeur</span></span>
@@ -563,26 +778,78 @@
             <p class="i" data-fr="Un essai personnel sur la multiplicité de l’identité — comment cesser de chercher à se définir par une seule chose (origines, culture, immigration) pour enfin accepter d’être fait de plusieurs couches à la fois, et ce que cette acceptation change dans le rapport aux autres." data-en="A personal essay on the multiplicity of identity — on letting go of the need to define oneself by any single thing (origins, culture, immigration) and instead accepting being made of several layers at once, and what that acceptance changes in how we relate to others.">Un essai personnel sur la multiplicité de l’identité — comment cesser de chercher à se définir par une seule chose (origines, culture, immigration) pour enfin accepter d’être fait de plusieurs couches à la fois, et ce que cette acceptation change dans le rapport aux autres.</p>
           </div>
         </details>
-        <details class="pub">
-          <summary>
-            <span><span class="pub-name">Les artistes de la diaspora face aux nouvelles technologies</span><span class="pub-meta">L’intelligence artificielle comme nouveau territoire de création</span></span>
-          </summary>
-          <div class="pub-body"><p>Chaque époque transforme la manière dont les artistes créent. L’invention de la photographie, de la vidéo ou d’Internet a profondément modifié notre rapport aux images. Aujourd’hui, cette transformation porte un nom : l’intelligence artificielle. Pour certains, elle représente une menace. Pour d’autres, un simple outil. Pour moi, elle révèle surtout une question plus profonde : quelle place les artistes de la diaspora choisiront-ils d’occuper dans la construction du futur de la créativité ?</p><p>Nous parlons souvent de représentation. Nous voulons voir davantage d’artistes noirs dans les musées, les galeries, les collections et les biennales. Cette quête demeure essentielle. Mais une autre réalité émerge. Les technologies qui serviront à créer les œuvres de demain sont en train d’être imaginées aujourd’hui. Si nous voulons que nos histoires, nos sensibilités et nos imaginaires participent à ce futur, nous devons aussi être présents là où ces outils prennent forme.</p><p>L’intelligence artificielle ne transforme pas seulement la production des œuvres. Elle transforme les processus de création eux-mêmes. Elle influence la manière de rechercher, d’expérimenter, de raconter, de transmettre et même d’imaginer. Derrière chaque technologie se trouvent des choix humains : quelles références culturelles sont utilisées, quelles œuvres servent de modèles, quels récits deviennent visibles. Les outils ne sont jamais complètement neutres.</p><p>Être présent dans cette transformation ne signifie pas que chaque artiste doive devenir programmeur. En revanche, cela suppose de créer des ponts avec les chercheurs, les designers, les ingénieurs, les universités, les laboratoires de recherche et les entreprises qui développent les technologies créatives. Les artistes ont une manière particulière de poser des questions. Ils apportent une sensibilité, une mémoire et une vision du monde que la technique seule ne peut produire.</p><p>Cette réflexion nourrit également ma propre pratique. Mon travail explore les fragments d’identité, la mémoire et les liens invisibles qui unissent les individus. Pendant des années, la peinture, la sculpture et l’écriture ont constitué mes principaux langages. L’intelligence artificielle n’est pas venue les remplacer. Elle est venue ouvrir un nouvel espace de recherche. Je l’utilise pour explorer des archives, imaginer des installations, tester des mises en espace ou développer des expériences immersives avant de revenir à la matière. Plus j’avance dans cette démarche, plus une conviction s’impose : notre responsabilité ne consiste pas uniquement à utiliser ces outils, mais aussi à participer à leur évolution.</p><p>Les artistes noirs et afro descendants portent des expériences façonnées par les migrations, les héritages multiples, la mémoire et la résilience. Cette richesse ne doit pas seulement apparaître dans les œuvres. Elle peut également influencer les technologies qui permettront aux générations futures de créer. C’est là que se joue, selon moi, un nouvel enjeu de représentation.</p><p>L’avenir de l’art sera sans doute hybride. Il réunira la matière, le geste, les archives, les algorithmes et les expériences immersives. Dans ce contexte, les artistes qui participeront à la conception des outils auront une influence sur les formes artistiques de demain. Voilà pourquoi il est essentiel que les artistes de la diaspora prennent place dans ces espaces d’innovation.</p><p>Être représenté dans les œuvres demeure indispensable. Mais cela ne suffit plus. Nous devons aussi être présents là où s’invente le futur de la créativité. Non pour suivre le mouvement, mais pour contribuer à le définir.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- INFOLETTRE -->
+  <section class="letter" id="newsletter" aria-labelledby="letter-h">
+    <svg class="letter-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M-20 430 C 180 380, 260 250, 420 270 S 640 420, 780 330 S 980 90, 1160 160 S 1380 300, 1470 220"/>
+      <path d="M420 270 C 470 190, 560 150, 610 70"/>
+      <path d="M780 330 C 830 400, 900 440, 980 470"/>
+      <path d="M1160 160 C 1190 100, 1250 70, 1320 40"/>
+    </svg>
+    <div class="wrap letter-in">
+      <div>
+        <span class="rn">✦</span>
+        <h2 id="letter-h" class="i" data-fr="L’infolettre" data-en="The newsletter">L’infolettre</h2>
+        <p class="lede i" data-fr="Expositions, vernissages et nouvelles œuvres : une lettre par mois, au plus. Désabonnement en un clic." data-en="Exhibitions, openings and new works: one letter a month, at most. Unsubscribe in one click.">Expositions, vernissages et nouvelles œuvres : une lettre par mois, au plus. Désabonnement en un clic.</p>
+      </div>
+      <form name="infolettre" id="form-letter" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web">
+        <input type="hidden" name="form-name" value="infolettre">
+        <input type="hidden" name="langue" value="fr">
+        <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row">
+          <label class="field"><span class="i" data-fr="Prénom" data-en="First name">Prénom</span><input name="prenom" autocomplete="given-name" required></label>
+          <label class="field"><span class="i" data-fr="Nom" data-en="Last name">Nom</span><input name="nom" autocomplete="family-name"></label>
+        </div>
+        <label class="field"><span class="i" data-fr="Courriel" data-en="Email">Courriel</span><input type="email" name="courriel" autocomplete="email" required></label>
+        <label class="consent"><input type="checkbox" name="consentement" value="oui" required><span class="i" data-html data-fr="J’accepte de recevoir l’infolettre de Cherif Mama. Je peux me désabonner à tout moment. <a href=&quot;/confidentialite.html&quot;>Politique de confidentialité</a>" data-en="I agree to receive Cherif Mama’s newsletter. I can unsubscribe at any time. <a href=&quot;/confidentialite.html&quot;>Privacy policy</a>">J’accepte de recevoir l’infolettre de Cherif Mama. Je peux me désabonner à tout moment. <a href="/confidentialite.html">Politique de confidentialité</a></span></label>
+        <button class="btn i" type="submit" data-fr="S’inscrire" data-en="Subscribe">S’inscrire</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- VII. CONTACT -->
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="rv">
+        <div class="sec-head"><span class="rn">VII</span><h2 id="contact-h">Contact</h2></div>
+        <div class="sec-rule"></div>
+      </div>
+      <div class="contact">
+        <div class="contact-info rv">
+          <p class="i" data-fr="Pour une acquisition, une exposition, une collaboration ou une visite d’atelier :" data-en="For acquisitions, exhibitions, collaborations or studio visits:" style="font-size:1rem;color:var(--muted);margin-bottom:.8rem;line-height:1.6">Pour une acquisition, une exposition, une collaboration ou une visite d’atelier :</p>
+          <p><a href="mailto:bonjour@cherifmama.com">bonjour@cherifmama.com</a><br>
+          <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram — @clmart90</a><br>
+          <span style="color:var(--muted)">Montréal, Canada</span></p>
+        </div>
+        <form name="contact" id="form-contact" class="rv" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hp"><label>Ne pas remplir <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+          <div class="row">
+            <label class="field"><span class="i" data-fr="Nom" data-en="Name">Nom</span><input name="nom" autocomplete="name" required></label>
+            <label class="field"><span class="i" data-fr="Courriel" data-en="Email">Courriel</span><input type="email" name="courriel" autocomplete="email" required></label>
           </div>
-        </details>
+          <label class="field"><span class="i" data-fr="Message" data-en="Message">Message</span><textarea name="message" required></textarea></label>
+          <button class="btn i" type="submit" data-fr="Envoyer" data-en="Send">Envoyer</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </div>
 </main>
 
-<footer id="contact">
+<footer>
   <div class="wrap foot">
-    <div>
-      <h2>Contact</h2>
-      <p><a href="mailto:cheriffmama@yahoo.com">cheriffmama@yahoo.com</a><br>
-      <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram</a></p>
-    </div>
-    <p class="fine">© 2026 Cherif Mama</p>
+    <span>© 2026 Cherif Mama</span>
+    <nav aria-label="Liens de pied de page">
+      <a href="/confidentialite.html" class="i" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a>
+      <a href="https://www.instagram.com/clmart90/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#top" class="i" data-fr="Haut de page ↑" data-en="Back to top ↑">Haut de page ↑</a>
+    </nav>
   </div>
 </footer>
 
@@ -622,15 +889,17 @@
   $('#lang').addEventListener('click', function(){
     lang = lang === 'fr' ? 'en' : 'fr';
     applyLang();
+    (window.CM_langHooks || []).forEach(function(f){ try{ f(lang); }catch(e){} });
   });
 
   /* ----- barre : le nom apparaît quand le titre sort de l'écran ----- */
   var bar = $('#bar');
   if ('IntersectionObserver' in window){
     new IntersectionObserver(function(e){
-      bar.classList.toggle('scrolled', !e[0].isIntersecting);
-    }, { rootMargin: '-56px 0px 0px 0px' }).observe($('#name'));
-  }
+      bar.classList.toggle('solid', !e[0].isIntersecting);
+      $('#thread').classList.toggle('on', !e[0].isIntersecting);
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe($('#hero'));
+  } else { bar.classList.add('solid'); }
 
   /* ----- filtres ----- */
   var figs = $$('.work');
@@ -642,6 +911,15 @@
       fg.hidden = !(f === 'all' || tags.indexOf(f) > -1);
     });
     if (showReady) resetShow();
+    popGrid();
+  }
+  function popGrid(){
+    if ($('#grid').hidden) return;
+    visible().forEach(function(fg, k){
+      fg.classList.remove('pop'); void fg.offsetWidth;
+      fg.style.setProperty('--d', Math.min(k, 9) * 0.06 + 's');
+      fg.classList.add('pop');
+    });
   }
   buttons.forEach(function(b){
     b.addEventListener('click', function(){ setFilter(b.getAttribute('data-filter')); });
@@ -805,12 +1083,239 @@
     $('#show').hidden = (v === 'grid');
     $('#grid').hidden = (v !== 'grid');
     if (v !== 'grid') showAt(sIdx, true);
+    else popGrid();
   }
   viewBtns.forEach(function(b){ b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); }); });
 
   showReady = true;
   setPauseLabel();
   resetShow();
+})();
+/* ===== Couche dynamique : héros, menu, apparitions, ligne dorée, contenus, formulaires ===== */
+(function(){
+  var doc = document;
+  function $(s, r){ return (r || doc).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  function L(){ return doc.documentElement.lang === 'en' ? 'en' : 'fr'; }
+  function t(o){ if (o == null) return ''; if (typeof o === 'string') return o; return o[L()] || o.fr || ''; }
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hooks = window.CM_langHooks = window.CM_langHooks || [];
+
+  /* ----- héros : fondu enchaîné entre quelques œuvres ----- */
+  var slides = $$('.hero-slide'), hIdx = 0, hTimer = null, heroVisible = true, cap = $('#hero-cap');
+  function loadSlide(sl){ $$('[data-src]', sl).forEach(function(im){ im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }
+  function heroCap(sl){
+    var y = sl.getAttribute('data-year');
+    cap.innerHTML = '<em>' + esc(sl.getAttribute('data-title')) + '</em>' + (y ? ', ' + esc(y) : '');
+  }
+  function heroNext(){
+    var cur = slides[hIdx]; hIdx = (hIdx + 1) % slides.length;
+    var nx = slides[hIdx]; loadSlide(nx);
+    var im = $('.hero-art img', nx);
+    function go(){ cur.classList.remove('on'); nx.classList.add('on'); heroCap(nx); loadSlide(slides[(hIdx + 1) % slides.length]); heroPlay(); }
+    if (im.complete && im.naturalWidth) go(); else { im.addEventListener('load', go, { once: true }); im.addEventListener('error', go, { once: true }); }
+  }
+  function heroPlay(){
+    clearTimeout(hTimer);
+    if (reduce || !heroVisible || doc.hidden || slides.length < 2) return;
+    hTimer = setTimeout(heroNext, 6500);
+  }
+  if (slides.length){
+    setTimeout(function(){ loadSlide(slides[1]); }, 1200);
+    doc.addEventListener('visibilitychange', heroPlay);
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; heroPlay(); }, { threshold: 0.15 }).observe($('#hero'));
+    }
+    heroPlay();
+  }
+
+  /* ----- menu (mobile) ----- */
+  var bar = $('#bar'), mb = $('#menu-btn');
+  function setMenu(open){
+    bar.classList.toggle('open', open);
+    mb.setAttribute('aria-expanded', String(open));
+    mb.textContent = open ? (L() === 'fr' ? 'Fermer' : 'Close') : 'Menu';
+    doc.body.style.overflow = open ? 'hidden' : '';
+  }
+  mb.addEventListener('click', function(){ setMenu(!bar.classList.contains('open')); });
+  $$('#main-nav a').forEach(function(a){ a.addEventListener('click', function(){ if (bar.classList.contains('open')) setMenu(false); }); });
+  doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && bar.classList.contains('open')) setMenu(false); });
+  hooks.push(function(){ mb.textContent = bar.classList.contains('open') ? (L() === 'fr' ? 'Fermer' : 'Close') : 'Menu'; });
+
+  /* ----- section active dans le menu ----- */
+  var navLinks = $$('#main-nav a[href^="#"]');
+  if ('IntersectionObserver' in window){
+    var secIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        navLinks.forEach(function(a){ a.classList.toggle('here', a.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['works','exhibitions','news','biography','cv','films','publications','newsletter','contact'].forEach(function(id){ var el = doc.getElementById(id); if (el) secIO.observe(el); });
+  }
+
+  /* ----- apparitions au défilement ----- */
+  var rvIO = null;
+  function watch(els){
+    if (!rvIO){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+    els.forEach(function(el){ rvIO.observe(el); });
+  }
+  if ('IntersectionObserver' in window && !reduce){
+    rvIO = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }
+  watch($$('.rv'));
+
+  /* ----- ligne dorée qui se dessine avec la lecture ----- */
+  var path = $('#thread-path');
+  if (path && path.getTotalLength){
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    var ticking = false;
+    function drawThread(){
+      ticking = false;
+      var h = doc.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      path.style.strokeDashoffset = reduce ? 0 : len * (1 - p);
+    }
+    window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(drawThread); } }, { passive: true });
+    window.addEventListener('resize', drawThread);
+    drawThread();
+  }
+
+  /* ----- bloc infolettre : lignes d'or ----- */
+  var letter = $('#newsletter');
+  $$('.letter-art path').forEach(function(p){ if (p.getTotalLength) p.style.setProperty('--len', Math.ceil(p.getTotalLength())); });
+  if (letter){
+    if ('IntersectionObserver' in window){
+      var lIO = new IntersectionObserver(function(e){ if (e[0].isIntersecting){ letter.classList.add('in'); lIO.disconnect(); } }, { threshold: 0.25 });
+      lIO.observe(letter);
+    } else letter.classList.add('in');
+  }
+
+  /* ----- dates ----- */
+  function parseD(s){ if (!s) return null; var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +(p[2] || 1)); }
+  function fmt(s){
+    var d = parseD(s); if (!d) return '';
+    try { return new Intl.DateTimeFormat(L() === 'fr' ? 'fr-CA' : 'en-CA', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); }
+    catch(e){ return s; }
+  }
+  function today(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+
+  /* ----- expositions ----- */
+  var expos = null, news = null;
+  function status(x){
+    var now = today();
+    if (x.debut){
+      var deb = parseD(x.debut);
+      var fin = x.fin ? parseD(x.fin) : new Date(deb.getFullYear(), deb.getMonth(), deb.getDate() + 60);
+      if (fin < now) return 'past';
+      return deb > now ? 'soon' : 'now';
+    }
+    return (x.annee && x.annee >= now.getFullYear() && x.statut !== 'passee') ? 'now' : 'past';
+  }
+  function place(x){ return [x.lieu, t(x.ville)].filter(Boolean).join(', '); }
+  function when(x){
+    if (x.debut && x.fin) return x.fin === x.debut ? fmt(x.debut) : fmt(x.debut) + ' – ' + fmt(x.fin);
+    if (x.debut) return (status(x) === 'soon' ? (L() === 'fr' ? 'À partir du ' : 'From ') : (L() === 'fr' ? 'Depuis le ' : 'Since ')) + fmt(x.debut);
+    return x.annee ? String(x.annee) : '';
+  }
+  function year(x){ return x.debut ? x.debut.slice(0, 4) : (x.annee ? String(x.annee) : ''); }
+  function renderExpos(){
+    if (!expos) return;
+    var now = expos.filter(function(x){ return status(x) !== 'past'; });
+    var past = expos.filter(function(x){ return status(x) === 'past'; })
+      .sort(function(a, b){ return (year(b) + (b.debut || '')).localeCompare(year(a) + (a.debut || '')); });
+    var boxNow = $('#expo-now'), boxPast = $('#expo-past');
+    var featured = now.length ? now : past.slice(0, 1);
+    var note = now.length ? '' : '<p class="empty">' + (L() === 'fr' ? 'Prochaines expositions annoncées bientôt — inscrivez-vous à l’infolettre pour être prévenu.' : 'Upcoming exhibitions announced soon — join the newsletter to be the first to know.') + '</p>';
+    boxNow.innerHTML = featured.map(function(x, i){
+      var st = status(x);
+      var badge = st === 'soon' ? (L() === 'fr' ? 'À venir' : 'Upcoming') : st === 'now' ? (L() === 'fr' ? 'En cours' : 'On view') : (L() === 'fr' ? 'Dernière exposition' : 'Latest exhibition');
+      var img = x.image ? '<a class="expo-img" href="' + esc(x.lien || '#works') + '"' + (x.lien && /^https?:/.test(x.lien) ? ' target="_blank" rel="noopener"' : '') + '><img src="' + esc(x.image) + '" alt="' + esc(x.titre) + '" loading="lazy"></a>' : '';
+      return '<article class="expo rv" style="--d:' + (i * 0.08) + 's">' + img +
+        '<div><p class="expo-kind">' + esc(t(x.type)) + '</p><h3>' + esc(x.titre) + '</h3>' +
+        '<p class="expo-meta"><strong>' + esc(place(x)) + '</strong><br>' + esc(when(x)) + '</p>' +
+        (x.texte ? '<p class="txt">' + esc(t(x.texte)) + '</p>' : '') +
+        '<span class="expo-badge">' + badge + '</span></div></article>';
+    }).join('') + note;
+    boxPast.innerHTML = past.map(function(x){
+      return '<div class="expo-row rv"><span class="y">' + esc(year(x)) + '</span><span class="t">' + esc(x.titre) + '</span><span class="p">' + esc(t(x.type)) + ' · ' + esc(place(x)) + (x.debut ? ' · ' + esc(when(x)) : '') + '</span></div>';
+    }).join('') || '<p class="empty" style="padding:1rem 0">—</p>';
+    watch($$('.rv', boxNow).concat($$('.rv', boxPast)));
+    // CV : même source
+    var cv = $('#cv-expos');
+    if (cv){
+      var all = expos.slice().sort(function(a, b){ return (year(b) + (b.debut || '')).localeCompare(year(a) + (a.debut || '')); });
+      cv.innerHTML = all.map(function(x){
+        return '<div class="cv-row"><span class="cv-date">' + esc(year(x)) + '</span><span>' + esc(t(x.type)) + ' — ' + esc(x.titre) + ', ' + esc(t(x.ville)) + '</span></div>';
+      }).join('');
+    }
+  }
+  var tabs = $$('#exhibitions [role="tab"]');
+  tabs.forEach(function(tb){
+    tb.addEventListener('click', function(){
+      tabs.forEach(function(o){
+        var on = o === tb;
+        o.setAttribute('aria-selected', String(on));
+        doc.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+      });
+      $$('.rv', doc.getElementById(tb.getAttribute('aria-controls'))).forEach(function(el){ el.classList.add('in'); });
+    });
+  });
+
+  /* ----- actualités ----- */
+  function renderNews(){
+    if (!news) return;
+    var box = $('#news-list');
+    var items = news.slice().sort(function(a, b){ return (b.date || '').localeCompare(a.date || ''); });
+    box.innerHTML = items.map(function(n, i){
+      var ext = n.lien && /^https?:/.test(n.lien);
+      var tgt = ext ? ' target="_blank" rel="noopener"' : '';
+      return '<article class="note rv" style="--d:' + (i % 3 * 0.1) + 's">' +
+        (n.image ? (n.lien ? '<a class="note-img" href="' + esc(n.lien) + '"' + tgt + ' tabindex="-1" aria-hidden="true">' : '<div class="note-img">') + '<img src="' + esc(n.image) + '" alt="" loading="lazy">' + (n.lien ? '</a>' : '</div>') : '') +
+        '<time datetime="' + esc(n.date) + '">' + esc(fmt(n.date)) + '</time>' +
+        '<h3>' + esc(t(n.titre)) + '</h3><p>' + esc(t(n.texte)) + '</p>' +
+        (n.lien ? '<a class="more" href="' + esc(n.lien) + '"' + tgt + '>' + esc(t(n.lien_texte) || (L() === 'fr' ? 'En savoir plus' : 'Read more')) + ' →</a>' : '') +
+        '</article>';
+    }).join('');
+    watch($$('.rv', box));
+  }
+
+  function getJSON(url){ return fetch(url, { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  getJSON('data/expositions.json').then(function(d){ expos = d.expositions || []; renderExpos(); })
+    .catch(function(){ $('#expo-now').innerHTML = '<p class="empty">—</p>'; });
+  getJSON('data/actualites.json').then(function(d){ news = d.actualites || []; renderNews(); })
+    .catch(function(){ $('#news').hidden = true; });
+  hooks.push(function(){ renderExpos(); renderNews(); });
+
+  /* ----- formulaires (Netlify Forms) ----- */
+  var MSG = {
+    infolettre: { fr: 'Merci ! Vous êtes inscrit·e. À bientôt dans votre boîte courriel.', en: 'Thank you! You’re subscribed. See you soon in your inbox.' },
+    contact: { fr: 'Merci, votre message est bien parti. Je vous réponds rapidement.', en: 'Thank you, your message has been sent. I’ll reply soon.' },
+    err: { fr: 'L’envoi n’a pas fonctionné. Écrivez-moi directement à bonjour@cherifmama.com.', en: 'Sending failed. Please write to me directly at bonjour@cherifmama.com.' }
+  };
+  $$('form[data-netlify]').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!f.checkValidity()){ f.reportValidity(); return; }
+      var name = f.getAttribute('name'), btn = $('button[type="submit"]', f), msg = $('.msg', f);
+      var lf = $('input[name="langue"]', f); if (lf) lf.value = L();
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = '…';
+      var body = new URLSearchParams(new FormData(f)).toString();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function(r){
+          if (!r.ok) throw new Error(r.status);
+          f.reset(); msg.className = 'msg ok'; msg.textContent = MSG[name][L()];
+        })
+        .catch(function(){ msg.className = 'msg err'; msg.textContent = MSG.err[L()]; })
+        .then(function(){ btn.disabled = false; });
+    });
+  });
 })();
 </script>
 </body>

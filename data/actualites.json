@@ -1,0 +1,39 @@
+{
+  "_aide": "Actualités, de la plus récente à la plus ancienne (le site les trie par date). Champs : date (AAAA-MM-JJ), titre (fr/en), texte (fr/en), image (facultatif), lien (facultatif), lien_texte (fr/en, facultatif).",
+  "actualites": [
+    {
+      "date": "2026-12-14",
+      "titre": {
+        "fr": "Une infolettre pour suivre l’atelier",
+        "en": "A newsletter to follow the studio"
+      },
+      "texte": {
+        "fr": "Expositions, vernissages et nouvelles œuvres : inscrivez-vous pour recevoir une lettre par mois, au plus.",
+        "en": "Exhibitions, openings and new works: sign up to receive one letter a month, at most."
+      },
+      "image": "atelier-cherif-mama.jpg",
+      "lien": "#newsletter",
+      "lien_texte": {
+        "fr": "S’inscrire",
+        "en": "Subscribe"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "titre": {
+        "fr": "Merci pour Coexistence 001",
+        "en": "Thank you for Coexistence 001"
+      },
+      "texte": {
+        "fr": "Merci à toutes celles et à tous ceux qui sont venus vendredi soir. Vos regards et vos questions nourrissent la suite du travail.",
+        "en": "Thank you to everyone who came on Friday evening. Your eyes and your questions feed the work ahead."
+      },
+      "image": "golden-lines-i.jpg",
+      "lien": "#exhibitions",
+      "lien_texte": {
+        "fr": "Voir les expositions",
+        "en": "See the exhibitions"
+      }
+    }
+  ]
+}
