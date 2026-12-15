@@ -1,0 +1,56 @@
+{
+  "_aide": "Actualités, de la plus récente à la plus ancienne (le site les trie par date). Champs : date (AAAA-MM-JJ), titre (fr/en), texte (fr/en), image (facultatif), lien (facultatif), lien_texte (fr/en, facultatif).",
+  "actualites": [
+    {
+      "date": "2026-12-14",
+      "titre": {
+        "fr": "Infusions d’identités : la boutique de thé est ouverte",
+        "en": "Infusions d’identités: the tea shop is open"
+      },
+      "texte": {
+        "fr": "Lancement officiel d’Infusions d’identités, l’univers de thé de Cherif Mama. Cinq mélanges signature – ONA, Golden Lines, Coexistence, Nous et Traversée – prolongent chacun une de ses toiles, aux côtés de grands crus et de boîtes à thé sculpturales.",
+        "en": "Official launch of Infusions d’identités, Cherif Mama’s tea universe. Five signature blends – ONA, Golden Lines, Coexistence, Nous and Traversée – each extend one of his paintings, alongside grands crus and sculptural tea boxes."
+      },
+      "image": "infusions-identites-boites.jpg",
+      "lien": "https://identytea.myshopify.com/",
+      "lien_texte": {
+        "fr": "Découvrir les thés",
+        "en": "Discover the teas"
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "titre": {
+        "fr": "Une infolettre pour suivre l’atelier",
+        "en": "A newsletter to follow the studio"
+      },
+      "texte": {
+        "fr": "Expositions, vernissages et nouvelles œuvres : inscrivez-vous pour recevoir une lettre par mois, au plus.",
+        "en": "Exhibitions, openings and new works: sign up to receive one letter a month, at most."
+      },
+      "image": "atelier-cherif-mama.jpg",
+      "lien": "contact.html#newsletter",
+      "lien_texte": {
+        "fr": "S’inscrire",
+        "en": "Subscribe"
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "titre": {
+        "fr": "Merci pour Coexistence 001",
+        "en": "Thank you for Coexistence 001"
+      },
+      "texte": {
+        "fr": "Merci à toutes celles et à tous ceux qui sont venus vendredi soir. Vos regards et vos questions nourrissent la suite du travail.",
+        "en": "Thank you to everyone who came on Friday evening. Your eyes and your questions feed the work ahead."
+      },
+      "image": "coexistence-001.jpg",
+      "lien": "expositions.html",
+      "lien_texte": {
+        "fr": "Voir les expositions",
+        "en": "See the exhibitions"
+      }
+    }
+  ]
+}
