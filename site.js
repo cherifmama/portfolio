@@ -461,7 +461,26 @@
   if ($('#news-list'))
     getJSON('data/actualites.json').then(function(d){ news = d.actualites || []; renderNews(); })
       .catch(function(){ $('#news-list').innerHTML = '<p class="empty">—</p>'; });
-  hooks.push(function(){ renderExpos(); renderNews(); });
+  /* ----- projets ----- */
+  var projs = null;
+  function renderProjects(){
+    var box = $('#projects'); if (!box || !projs) return;
+    box.innerHTML = projs.map(function(p, i){
+      var ext = p.lien && /^https?:/.test(p.lien), tgt = ext ? ' target="_blank" rel="noopener"' : '';
+      var img = p.image ? (p.lien ? '<a class="expo-img ' + esc(p.format || '') + '" href="' + esc(p.lien) + '"' + tgt + ' tabindex="-1" aria-hidden="true">' : '<div class="expo-img ' + esc(p.format || '') + '">') + '<img src="' + esc(p.image) + '" alt="' + esc(p.titre) + '" loading="lazy">' + (p.lien ? '</a>' : '</div>') : '';
+      return '<article class="expo rv" style="--d:' + (i * 0.08) + 's">' + img +
+        '<div><p class="expo-kind">' + esc(t(p.type)) + '</p><h3>' + esc(p.titre) + '</h3>' +
+        (p.statut ? '<p class="expo-meta">' + esc(t(p.statut)) + '</p>' : '') +
+        (p.texte ? '<p class="txt">' + esc(t(p.texte)) + '</p>' : '') +
+        (p.lien ? '<a class="proj-link" href="' + esc(p.lien) + '"' + tgt + '>' + esc(t(p.lien_texte) || (L() === 'fr' ? 'En savoir plus' : 'Learn more')) + ' →</a>' : '') +
+        '</div></article>';
+    }).join('');
+    watch($$('.rv', box));
+  }
+  if ($('#projects'))
+    getJSON('data/projets.json').then(function(d){ projs = d.projets || []; renderProjects(); })
+      .catch(function(){ var b = $('#projects'); if (b) b.closest('.proj-block').hidden = true; });
+  hooks.push(function(){ renderExpos(); renderNews(); renderProjects(); });
 
   /* ----- formulaires (Netlify Forms) ----- */
   var MSG = {

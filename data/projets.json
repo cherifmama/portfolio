@@ -1,0 +1,49 @@
+{
+  "_aide": "Projets présentés sous les expositions. Champs : titre, type (fr/en), statut (fr/en), texte (fr/en), image, format (carre, paysage ou portrait), lien et lien_texte (fr/en), facultatifs.",
+  "projets": [
+    {
+      "titre": "Infusions d’identités",
+      "type": {
+        "fr": "Thé, art et design",
+        "en": "Tea, art and design"
+      },
+      "statut": {
+        "fr": "Boutique en ligne ouverte",
+        "en": "Online shop open"
+      },
+      "texte": {
+        "fr": "Composer des thés d’exception comme on compose une toile. Cinq mélanges signature – ONA, Golden Lines, Coexistence, Nous et Traversée – prolongent chacun une œuvre, aux côtés de grands crus présentés dans des boîtes sculpturales conçues par l’artiste.",
+        "en": "Composing exceptional teas the way one composes a painting. Five signature blends – ONA, Golden Lines, Coexistence, Nous and Traversée – each extend an artwork, alongside grands crus presented in sculptural boxes designed by the artist."
+      },
+      "image": "infusions-identites-boite-or.jpg",
+      "format": "carre",
+      "lien": "https://identytea.myshopify.com/",
+      "lien_texte": {
+        "fr": "Découvrir les thés",
+        "en": "Discover the teas"
+      }
+    },
+    {
+      "titre": "Retour",
+      "type": {
+        "fr": "Installation",
+        "en": "Installation"
+      },
+      "statut": {
+        "fr": "Projet en cours",
+        "en": "Ongoing project"
+      },
+      "texte": {
+        "fr": "Une réinterprétation de la porte du non-retour : un cadre en cuivre, une porte marquée « Retour », un bonsaï de baobab, une corde et le Cahier d’un retour au pays natal d’Aimé Césaire. L’œuvre invite à revenir vers ses origines pour mieux comprendre ce que l’on est devenu, car la culture ne se perd jamais. Un court film accompagnera le projet.",
+        "en": "A reinterpretation of the Door of No Return: a copper frame, a door marked “Retour”, a baobab bonsai, a rope and Aimé Césaire’s Notebook of a Return to the Native Land. The work invites us to return to our origins to better understand who we have become, because culture is never lost. A short film will accompany the project."
+      },
+      "image": "retour.jpg",
+      "format": "paysage",
+      "lien": "oeuvres.html",
+      "lien_texte": {
+        "fr": "Voir les œuvres",
+        "en": "See the works"
+      }
+    }
+  ]
+}
