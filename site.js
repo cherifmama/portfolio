@@ -390,6 +390,12 @@
     var lab = st === 'soon' ? (L() === 'fr' ? 'À venir' : 'Upcoming') : st === 'now' ? (L() === 'fr' ? 'En ce moment' : 'Now on view') : (L() === 'fr' ? 'Dernière exposition' : 'Latest exhibition');
     el.innerHTML = '<b>' + lab + '</b><em>' + esc(x.titre) + '</em> — ' + esc(when(x)) + ' →';
   }
+  function gallery(x){
+    if (!x.galerie || !x.galerie.length) return '';
+    return '<div class="expo-gal rv"><h4>' + (L() === 'fr' ? 'Vues du vernissage' : 'Opening night') + '</h4><div class="expo-gal-grid">' +
+      x.galerie.map(function(g){ return '<a href="' + esc(g.image) + '" target="_blank" rel="noopener"><img src="' + esc(g.vignette || g.image) + '" alt="' + esc(t(g.alt)) + '" loading="lazy"></a>'; }).join('') +
+      '</div></div>';
+  }
   function renderExpos(){
     if (!expos) return;
     var now = expos.filter(function(x){ return status(x) !== 'past'; });
@@ -408,7 +414,7 @@
         '<div><p class="expo-kind">' + esc(t(x.type)) + '</p><h3>' + esc(x.titre) + '</h3>' +
         '<p class="expo-meta"><strong>' + esc(place(x)) + '</strong><br>' + esc(when(x)) + (x.heures ? '<span class="hrs">' + esc(t(x.heures)) + '</span>' : '') + '</p>' +
         (x.texte ? '<p class="txt">' + esc(t(x.texte)) + '</p>' : '') +
-        '<span class="expo-badge">' + badge + '</span></div></article>';
+        '<span class="expo-badge">' + badge + '</span></div></article>' + gallery(x);
     }).join('') + note;
     boxPast.innerHTML = past.map(function(x){
       return '<div class="expo-row rv"><span class="y">' + esc(year(x)) + '</span><span class="t">' + esc(x.titre) + '</span><span class="p">' + esc(t(x.type)) + ' · ' + esc(place(x)) + (x.debut ? ' · ' + esc(when(x)) : '') + '</span></div>';

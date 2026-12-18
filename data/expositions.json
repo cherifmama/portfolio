@@ -1,5 +1,5 @@
 {
-  "_aide": "Liste des expositions. Une exposition est « en cours » tant que sa date de fin n'est pas passée. Sans date de fin, elle reste « en cours » 60 jours après son début. Champs : titre, type (fr/en), lieu, ville (fr/en), debut et fin (AAAA-MM-JJ) ou annee, image (fichier du site), lien (facultatif), texte (fr/en, facultatif), heures (fr/en, facultatif).",
+  "_aide": "Liste des expositions. Une exposition est « en cours » tant que sa date de fin n'est pas passée. Sans date de fin, elle reste « en cours » 60 jours après son début. Champs : titre, type (fr/en), lieu, ville (fr/en), debut et fin (AAAA-MM-JJ) ou annee, image (fichier du site), lien (facultatif), texte (fr/en, facultatif), heures (fr/en, facultatif). galerie (facultatif) : liste de photos {image, vignette, alt fr/en}.",
   "expositions": [
     {
       "titre": "Coexistence 001",
@@ -22,7 +22,57 @@
       "heures": {
         "fr": "Vernissage le 11 décembre, 18 h à 23 h",
         "en": "Opening December 11, 6 to 11 p.m."
-      }
+      },
+      "galerie": [
+        {
+          "image": "vernissage/coexistence-001-1.jpg",
+          "vignette": "vernissage/th-coexistence-001-1.jpg",
+          "alt": {
+            "fr": "Un invité devant Culture is never lost et une toile à la ligne d’or",
+            "en": "A guest in front of Culture is never lost and a painting with a golden line"
+          }
+        },
+        {
+          "image": "vernissage/coexistence-001-2.jpg",
+          "vignette": "vernissage/th-coexistence-001-2.jpg",
+          "alt": {
+            "fr": "Une toile de visages et de lignes bleues, au vernissage",
+            "en": "A painting of faces and blue lines at the opening"
+          }
+        },
+        {
+          "image": "vernissage/coexistence-001-3.jpg",
+          "vignette": "vernissage/th-coexistence-001-3.jpg",
+          "alt": {
+            "fr": "Un visiteur devant une toile de visages et de lignes bleues",
+            "en": "A visitor in front of a painting of faces and blue lines"
+          }
+        },
+        {
+          "image": "vernissage/coexistence-001-4.jpg",
+          "vignette": "vernissage/th-coexistence-001-4.jpg",
+          "alt": {
+            "fr": "Une invitée au vernissage, devant une toile",
+            "en": "A guest at the opening, in front of a painting"
+          }
+        },
+        {
+          "image": "vernissage/coexistence-001-5.jpg",
+          "vignette": "vernissage/th-coexistence-001-5.jpg",
+          "alt": {
+            "fr": "My True Face et Sacred Self Amulet sur le mur aux arches dorées",
+            "en": "My True Face and Sacred Self Amulet on the golden-arch wall"
+          }
+        },
+        {
+          "image": "vernissage/coexistence-001-6.jpg",
+          "vignette": "vernissage/th-coexistence-001-6.jpg",
+          "alt": {
+            "fr": "Culture is never lost et une toile à la ligne d’or sur le mur de pierre",
+            "en": "Culture is never lost and a golden-line painting on the stone wall"
+          }
+        }
+      ]
     },
     {
       "titre": "Coexistence",
