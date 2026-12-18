@@ -385,3 +385,12 @@
 @keyframes ambient{ from{ transform:scale(1.06) translateX(0); } to{ transform:scale(1.12) translateX(-1.5%); } }
 @media (prefers-reduced-motion:reduce){ .hero-ambient img{ animation:none; } }
 @media (max-width:820px){ .hero-ambient img{ object-position:28% 50%; opacity:.6; } }
+
+/* Vues du vernissage */
+.expo-gal{ margin:2.2rem 0 3rem; }
+.expo-gal h4{ font-weight:400; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:0 0 1rem; }
+.expo-gal-grid{ columns:3 220px; column-gap:.8rem; }
+.expo-gal-grid a{ display:block; margin:0 0 .8rem; break-inside:avoid; overflow:hidden; }
+.expo-gal-grid img{ display:block; width:100%; height:auto; transition:transform .8s var(--ease); }
+.expo-gal-grid a:hover img{ transform:scale(1.03); }
+@media (max-width:760px){ .expo-gal-grid{ columns:2; column-gap:.5rem; } .expo-gal-grid a{ margin-bottom:.5rem; } }
